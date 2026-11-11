@@ -2837,3 +2837,62 @@ h1, h2, h3, h4,
 .site-header.is-stuck .site-header__name,
 .site-header.is-stuck .site-nav a,
 .site-header.is-stuck .site-header__extra { box-shadow: none; }
+
+/* ---------- "How I design": colourful accordion cards with smooth open/close ---------- */
+.approach__body strong {
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(transparent 58%, var(--accent) 58%);   /* lime marker under key words */
+}
+.approach__lead {
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--accent);
+}
+.accordion { counter-reset: approach; }
+.accordion details {
+  counter-increment: approach;
+  border: 1px solid var(--grid);
+  border-radius: 22px;
+  background: #fff;
+  padding: 0 1.4rem;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+.accordion details:hover { border-color: var(--accent); }
+.accordion details[open] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.accordion summary { padding: 1.15rem 0; }
+.accordion summary::before {               /* 01 / 02 / 03 badges */
+  content: counter(approach, decimal-leading-zero);
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.accordion details[open] summary::before { background: var(--accent); color: var(--ink); }
+.accordion summary { justify-content: flex-start; }
+.accordion summary svg {
+  margin-left: auto;
+  box-sizing: content-box;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+.accordion details[open] summary svg { background: var(--accent); }
+.accordion details p { padding: 0 0 1.4rem 3.55rem; }
+/* chevron flips at the start of closing, not the end */
+.accordion details.is-closing summary svg { transform: none; background: var(--paper); }
+.accordion details.is-closing { background: #fff; border-color: var(--grid); }
+.accordion details.is-closing summary::before { background: var(--accent-soft); color: var(--accent-ink); }

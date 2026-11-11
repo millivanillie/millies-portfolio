@@ -761,3 +761,48 @@ document.querySelectorAll("[data-hotspots]").forEach((box) => {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") open(null); });
   document.addEventListener("click", (e) => { if (!box.contains(e.target)) open(null); });
 });
+
+// 14. Smooth open/close for the "How I design" accordion: the card grows and
+//     shrinks instead of jumping, and the text fades in as it opens.
+document.querySelectorAll(".accordion details").forEach((item) => {
+  const summary = item.querySelector("summary");
+  const content = item.querySelector("p");
+  if (!summary || !content) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE = "cubic-bezier(0.25, 0.8, 0.25, 1)";
+  const DURATION = 420;
+  let anim = null;
+
+  const closedHeight = () => {
+    const s = getComputedStyle(item);
+    return summary.offsetHeight + parseFloat(s.borderTopWidth) + parseFloat(s.borderBottomWidth);
+  };
+
+  summary.addEventListener("click", (e) => {
+    if (reduceMotion) return;          // let it open instantly
+    e.preventDefault();
+    if (anim) anim.cancel();
+    const start = item.offsetHeight;
+
+    if (!item.open) {
+      item.open = true;
+      const end = item.offsetHeight;
+      anim = item.animate({ height: [start + "px", end + "px"] }, { duration: DURATION, easing: EASE });
+      content.animate(
+        { opacity: [0, 1], transform: ["translateY(-6px)", "none"] },
+        { duration: DURATION, delay: 80, easing: EASE, fill: "backwards" }
+      );
+      anim.onfinish = () => { anim = null; };
+    } else {
+      item.classList.add("is-closing");
+      anim = item.animate({ height: [start + "px", closedHeight() + "px"] }, { duration: DURATION - 60, easing: EASE });
+      content.animate({ opacity: [1, 0] }, { duration: 200, easing: "ease-out", fill: "forwards" });
+      anim.onfinish = () => {
+        item.open = false;
+        item.classList.remove("is-closing");
+        content.getAnimations().forEach((a) => a.cancel());
+        anim = null;
+      };
+    }
+  });
+});
