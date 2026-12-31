@@ -4577,7 +4577,7 @@ body { font-size: 1rem; }
 }
 
 /* Case studies: the process headings (Define, Develop, Deliver, Feedback, Reflection) in grey */
-.cs-section > h2:is(#problem, #discover, #define, #develop, #deliver, #feedback, #reflection) { color: var(--ink-soft); font-size: var(--step-1); }
+.cs-section > h2:is(#problem, #role, #discover, #define, #develop, #deliver, #feedback, #reflection) { color: var(--ink-soft); font-size: var(--step-1); }
 /* A quote set on its own between sub-sections (fitness app, before Insights) */
 .cs-quote--block {
   font-family: var(--display);
@@ -4599,3 +4599,19 @@ body { font-size: 1rem; }
 .cs-column--strava .people li { background: var(--accent-soft); }
 .cs-column--strava .people p { color: var(--ink); }
 .cs-column--strava .people .people__name { color: var(--accent-ink); }
+/* Home: "Say hi!" and "Available" sit middle right */
+.showcase__side--right .showcase__facts {
+  margin-block: auto;              /* centred down the side, the year stays at the bottom */
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: auto;
+  gap: 1.25rem;
+}
+.showcase__side--right .showcase__year { margin-top: 0; }
+@media (max-width: 860px) {
+  .showcase { display: flex; flex-direction: column; }      /* facts come before the endless project strip */
+  .showcase__side--right { display: block; order: 1; text-align: left; padding: 0 0 2rem; }
+  .showcase > .strip-window { order: 2; }
+  .showcase__side--right .showcase__facts { align-items: flex-start; flex-direction: row; gap: 1rem 3.5rem; }
+  .showcase__side--right .showcase__year { display: none; }
+}
