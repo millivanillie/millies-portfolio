@@ -4688,3 +4688,55 @@ body { font-size: 1rem; }
   .cs-column .site-header.is-on-tile .site-nav a:not(:hover, :focus-visible, [aria-current="page"]) { color: var(--ink); }
   .cs-column .site-header.is-on-tile .site-nav a:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--nav-blue); }
 }
+/* "Winner of Best Use of Tiger Data" sits above the ChequeMate heading */
+.cs-hero__award { margin: 1.5rem 0 0.75rem; }
+.strip__award { margin: 0 0 0.6em; }
+
+/* ---------- Name in the top left: the M and D from the logo, then the rest of each name ---------- */
+.site-header__name .wordmark,
+.site-header__name .wordmark span {      /* undo the screen-reader-only rule for the visible letters */
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+.site-header__name .wordmark {
+  display: inline-flex;
+  align-items: baseline;           /* the M and D sit on the same line as the letters */
+  gap: 0;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.wordmark__glyph { display: block; flex: none; height: 1.12rem; width: auto; }   /* as tall as the small letters */
+.wordmark__glyph + .wordmark__rest { margin-left: 0.06em; }
+.site-header__name .wordmark .wordmark__rest {
+  font-family: var(--display);
+  font-size: 1.95rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+.wordmark__rest + .wordmark__glyph { margin-left: 0.5rem; }
+.cs-column .site-header.is-on-tile .wordmark { color: #111; }
+@media (max-width: 720px) {
+  .wordmark__glyph { height: 0.89rem; }
+  .site-header__name .wordmark .wordmark__rest { font-size: 1.55rem; }
+}
+@media (max-width: 380px) {             /* small phones: name and buttons still fit on one line */
+  .wordmark__glyph { height: 0.69rem; }
+  .site-header__name .wordmark .wordmark__rest { font-size: 1.2rem; }
+  .site-header__end { gap: 0.45rem; }
+}
+/* Home: the "Interaction designer" heading is off screen (screen readers still use it as the page title) */
+.home h1.showcase__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.home .showcase__intro { margin-top: 0; }
