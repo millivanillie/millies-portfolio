@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery — Millie Dayaram</title>
+  <link rel="icon" href="images/favicon.png?v=2" sizes="180x180" type="image/png">
+  <link rel="icon" href="images/favicon.svg?v=2" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon.png?v=2">
+  <meta name="description" content="A gallery of work by Millie Dayaram beyond the case studies.">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/pon5zqo.css">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Dark is the default. If this visitor chose light mode, apply it before the page shows (no flash) -->
+  <script>try { if (localStorage.getItem("md-mode") === "light") document.documentElement.removeAttribute("data-theme"); } catch (e) {}</script>
+  <!-- 3D models in the gallery: Google's model-viewer -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body class="about gallery-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+    <header class="site-header wrap">
+      <a class="site-header__name" href="index.html"><svg class="site-header__logo" viewBox="0 0 160.34 75" fill="currentColor" aria-hidden="true"><path d="M62.43,0H20.08C8.99,0,0,8.99,0,20.08v34.84c0,11.09,8.99,20.08,20.08,20.08h6.02v-37.5h3.5v37.5h23.32v-37.5h3.5v37.5h26.11V20.1c0-11.1-9-20.1-20.1-20.1Z"/><path d="M140.26,0h-54.91v54.92c0,11.09,8.99,20.08,20.08,20.08h34.83c11.09,0,20.08-8.99,20.08-20.08V20.09c0-11.09-8.99-20.09-20.09-20.09ZM112.81,32.6c-2.07,0-3.75-1.68-3.75-3.75s1.68-3.75,3.75-3.75,3.75,1.68,3.75,3.75-1.68,3.75-3.75,3.75Z"/></svg><span>Millie Dayaram</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="millie-dayaram-resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </nav>
+      <a class="site-header__extra" href="https://www.linkedin.com/in/millie-dayaram" target="_blank" rel="noopener">LinkedIn</a>
+    </header>
+
+    <!-- Page links down the left side, in the same spot as the home page and case studies.
+         Wide screens only; smaller screens use the links in the top bar. -->
+    <nav class="side-nav side-nav--fixed" aria-label="Main">
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="millie-dayaram-resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
+    </nav>
+
+    <main id="main">
+      <section class="about__intro wrap" aria-labelledby="gallery-title">
+        <h1 class="showcase__title" id="gallery-title">Gallery</h1>
+      </section>
+
+      <!-- ============ Gallery: non-project work ============
+           To add a piece:
+             1. Save the image in images/gallery/
+             2. Replace <div class="ph">Piece 1</div> with
+                  <img src="images/gallery/your-file.jpg" alt="Describe the piece">
+             3. Write its title in the caption underneath
+           data-size = optional: "tall" (portrait) or "wide" (landscape).
+           Copy a whole <li> … </li> to add more; delete the ones you don't need. -->
+      <section class="section wrap gallery" id="gallery" data-section="Gallery" aria-label="Work">
+        <ul class="gallery__grid">
+          <!-- YouTube video: plays right in the grid, starting on its own with the sound off, on a loop.
+               To add another, copy this <li> and change the video id in BOTH places (after /embed/
+               and after playlist=) and the title. -->
+                    <li class="gallery__item gallery__item--video" data-size="tall">
+            <figure class="gallery__video">
+              <iframe src="https://www.youtube-nocookie.com/embed/hIAPA0eZYW8?rel=0&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=hIAPA0eZYW8&amp;playsinline=1"
+                      title="Interactive Wall Projection"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen></iframe>
+            </figure>
+            <p class="gallery__title">Interactive Wall Projection made with Touch Designer and Microsoft Kinect</p>
+          </li>
+          <li class="gallery__item gallery__item--whole" data-size="tall" style="--w: 1350; --h: 2400">
+            <button class="gallery__open" type="button">
+              <img src="images/gallery/healthcare-poster.jpg" alt="Infographic poster, What Brings Canadians 65+ to the Operating Room? An area chart shows surgeries for Canadians 65 and over from 2016 to 2024, rising to about 240,000 a year, grouped by joints and bones, cardiovascular, digestive and reproductive procedures. Below: fewer beds, more patients. The 65+ population is estimated to grow from 7.8 million in 2024 to 10.4 million in 2037, hospitalizations rose from 3 to 3.14 million between 2016 and 2024, and hospital beds fell 8% between 2014 and 2023. It ends with tips to prevent surgery and recover: reduce stress, move your body, eat healthy." width="1350" height="2400" loading="lazy">
+              <span class="gallery__caption">What Brings Canadians 65+ to the Operating Room? (infographic poster)</span>
+            </button>
+            <p class="gallery__title">Canadian health care poster made with Tableau and Figma</p>
+          </li>
+          <!-- Video file (not YouTube): plays on its own with the sound off, on a loop,
+               with a link to the documentary website over the bottom corner -->
+          <li class="gallery__item gallery__item--video" data-size="wide">
+            <figure class="gallery__video" style="--w: 16; --h: 9">
+              <a class="gallery__link" href="https://navigating-the-unknown-documentary.vercel.app/" target="_blank" rel="noopener" data-cursor="Visit the documentary website ↗" aria-label="Visit the Navigating the Unknown documentary website (opens in a new tab)">
+                <video src="images/gallery/navigating-the-unknown.mp4" poster="images/gallery/navigating-the-unknown-poster.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="Screen recording of the Navigating the Unknown documentary website: a scrolling page of classical paintings and botanical line drawings, with chapters titled A New Life, A Loss, A Diagnosis and A New Adventure"></video>
+              </a>
+            </figure>
+            <p class="gallery__title">Multimedia documentary website</p>
+          </li>
+          <li class="gallery__item gallery__item--video" data-size="tall">
+            <figure class="gallery__video" style="--w: 74; --h: 100">   <!-- this clip is about 3:4, a little wider than a phone screen -->
+              <iframe src="https://www.youtube-nocookie.com/embed/N6brUMY7I3Q?rel=0&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=N6brUMY7I3Q&amp;playsinline=1"
+                      title="Interactive Floor Projection with TouchDesigner and Microsoft Kinect"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen></iframe>
+            </figure>
+            <p class="gallery__title">Interactive Floor Projection made with Touch Designer and Microsoft Kinect</p>
+          </li>
+          <li class="gallery__item gallery__item--video" data-size="tall">
+            <figure class="gallery__video">
+              <iframe src="https://www.youtube-nocookie.com/embed/8tJzgZLfwaU?rel=0&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=8tJzgZLfwaU&amp;playsinline=1"
+                      title="Video 1"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen></iframe>
+            </figure>
+            <p class="gallery__title">Physical computing exploration with the violin, Makey Makey and p5.js</p>
+          </li>
+          <!-- 3D model: drag to turn it. To add another, copy this <li> and change src, alt and the title. -->
+          
+          
+
+          <!-- 3D model: drag to turn it. To add another, copy this <li> and change src, alt and the title. -->
+          <li class="gallery__item gallery__item--video" data-size="wide">
+            <figure class="gallery__video" style="--w: 1920; --h: 986">
+              <a class="gallery__link" href="https://chinese-art-hallway.netlify.app/" target="_blank" rel="noopener" data-cursor="Visit the Chinese art hallway ↗" aria-label="Visit the Chinese Art History Hallway website (opens in a new tab)">
+                <video src="images/gallery/chinese-art-hallway.mp4" poster="images/gallery/chinese-art-hallway-poster.jpg"
+                       autoplay muted loop playsinline preload="metadata"
+                       aria-label="Screen recording of the Chinese Art History Hallway website: a 3D walk down a Chinese courtyard hallway with red lanterns, pillars and artworks on display tables, with a timeline of dynasties from Xia to the People's Republic along the bottom"></video>
+              </a>
+            </figure>
+            <p class="gallery__title">Exhibiting Chinese Art using Three.js using the Cleveland Museum of Art's open API</p>
+          </li>
+          <li class="gallery__item gallery__item--model">
+            <figure class="gallery__model">
+              <model-viewer src="images/gallery/eucalyptus_single_mesh.glb" alt="3D model of a eucalyptus sprig. Drag to turn it."
+                            camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="8deg"
+                            touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" loading="lazy"></model-viewer>
+            </figure>
+            <p class="gallery__title">3D model eucalyptus sprig made in Cinema 4D</p>
+          </li>
+          <li class="gallery__item gallery__item--whole" data-size="tall" style="--w: 1798; --h: 2400">
+            <a class="gallery__frame gallery__link" href="https://www.figma.com/proto/D4zfFgtYLjOYW5aapqslwe/Millicent-Dayaram_Data-Visualization_P3?node-id=59-7392&amp;p=f&amp;t=Vwq8DbikVjH4gKQZ-0&amp;scaling=contain&amp;content-scaling=fixed&amp;page-id=10%3A74" target="_blank" rel="noopener" data-cursor="View it in Figma ↗" aria-label="View A Day at the Gym in Figma (opens in a new tab)">
+              <img src="images/gallery/gymnasium-poster.png" alt="Data visualization poster, A Day at the Gym: a toddler's journey. It tracks the author's nephew over 50 minutes at a Friday toddler program at a local gymnastics gym. A circular timeline marked minute by minute from 10:30 to 11:20 is coloured by activity, with ribbons linking each moment to a legend of 15 activities: crawling, running, playing with friends, tunnel, jumping, parallel bars, hula hoops, parachute, rest, bathroom, trampoline, foam pit, obstacle course, balance beam and trapeze." width="1798" height="2400" loading="lazy">
+            </a>
+            <p class="gallery__title">Visual exploration of a toddler's day at the gym</p>
+          </li>
+          <li class="gallery__item gallery__item--model">
+            <figure class="gallery__model">
+              <model-viewer src="images/gallery/lightbulb_mesh.glb" exposure="0.6" alt="3D model of a lightbulb. Drag to turn it."
+                            camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="8deg"
+                            touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" loading="lazy"></model-viewer>
+            </figure>
+            <p class="gallery__title">3D model lightbulb made in Cinema 4D</p>
+          </li>
+          
+          <!-- 3D model: drag to turn it. To add another, copy this <li> and change src, alt and the title. -->
+          <li class="gallery__item gallery__item--model">
+            <figure class="gallery__model">
+              <model-viewer src="images/gallery/lotion_mesh.glb" exposure="0.6" alt="3D model of a lotion bottle. Drag to turn it."
+                            camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="8deg"
+                            touch-action="pan-y" interaction-prompt="none" shadow-intensity="1" loading="lazy"></model-viewer>
+            </figure>
+            <p class="gallery__title">3D model of moisturizer bottle made in Cinema 4D</p>
+          </li>
+        </ul>
+      </section>
+
+      <dialog class="viewer" aria-label="Artwork viewer">
+        <div class="viewer__inner">
+          <div class="viewer__media" data-viewer-media></div>
+          <div class="viewer__bar">
+            <p class="viewer__caption" data-viewer-caption></p>
+            <div class="viewer__controls">
+              <!-- Piece count and arrows: HIDDEN. To bring them back, delete the word "hidden" from all three. -->
+              <span hidden class="viewer__count" data-viewer-count></span>
+              <button hidden type="button" class="viewer__btn" data-viewer-prev aria-label="Previous piece">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M10 3L5 8l5 5"/></svg>
+              </button>
+              <button hidden type="button" class="viewer__btn" data-viewer-next aria-label="Next piece">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6 3l5 5-5 5"/></svg>
+              </button>
+              <button type="button" class="pill viewer__close" data-viewer-close>Close</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="site-footer wrap band band--night">
+      <p>© <span data-year>2026</span> Millie Dayaram</p>
+      <!-- <p>Designed and coded by me in VS Code</p> -->
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

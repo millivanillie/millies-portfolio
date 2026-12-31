@@ -7,8 +7,8 @@ A hand-coded portfolio in plain HTML, CSS and JavaScript. No build tools, no fra
 | File | What it is |
 | --- | --- |
 | `index.html` | Home page: intro, selected work, how I design, background, contact |
-| `fitness-app.html` | Fitness App Redesign case study |
-| `hiking-app.html` | Hiking App Redesign case study |
+| `fitness-app.html` | Rethinking Fitness Data case study |
+| `hiking-app.html` | Beyond the Trail case study |
 | `styles.css` | All styling. Colours, fonts and spacing live at the top under `:root` |
 | `script.js` | Side-rail section name, photo gallery, typewriter title, footer year |
 | `images/` | Put your images here |
@@ -28,7 +28,7 @@ A hand-coded portfolio in plain HTML, CSS and JavaScript. No build tools, no fra
    Keep images under about 500 KB each (export as .jpg or .webp) so the site loads quickly.
 3. **Gallery photos.** The "Beyond design" gallery has 12 spots (`life-1.jpg` to `life-12.jpg`). See `images/README.txt` for how the filters and sizes work.
 4. **Contact details.** In `index.html`, replace `you@example.com` and the LinkedIn link.
-5. **Resume.** Add your resume as `resume.pdf` in the main folder (same level as `index.html`).
+5. **Resume.** Add your resume as `millie-dayaram-resume.pdf` in the main folder (same level as `index.html`).
 6. **Change the accent colour.** Edit `--accent` and `--accent-glow` at the top of `styles.css`.
 
 ## Previewing in VS Code

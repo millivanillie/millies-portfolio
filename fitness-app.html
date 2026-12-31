@@ -1,39 +1,86 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fitness App Redesign — Millie Dayaram</title>
+  <title>Rethinking Fitness Data — Millie Dayaram</title>
+  <link rel="icon" href="images/favicon.png?v=2" sizes="180x180" type="image/png">
+  <link rel="icon" href="images/favicon.svg?v=2" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon.png?v=2">
   <meta name="description" content="Redesigning privacy settings so people can see and control what a fitness app does with their data.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/pon5zqo.css">
   <link rel="stylesheet" href="styles.css">
+  <!-- Dark is the default. If this visitor chose light mode, apply it before the page shows (no flash) -->
+  <script>try { if (localStorage.getItem("md-mode") === "light") document.documentElement.removeAttribute("data-theme"); } catch (e) {}</script>
 </head>
-<body>
+<body class="cs-column cs-column--strava">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="grid-lines" aria-hidden="true"></div>
 
   <aside class="rail" aria-hidden="true">
     <span class="rail__label"><strong>Millie</strong> Dayaram</span>
     <span class="rail__label" data-rail-section>Overview</span>
-    <span class="rail__section">Fitness App</span>
+    <span class="rail__section">Rethinking fitness data</span>
   </aside>
 
   <div class="page">
     <header class="site-header wrap">
-      <a class="site-header__name" href="index.html">Millie Dayaram</a>
+      <a class="site-header__name" href="index.html"><svg class="site-header__logo" viewBox="0 0 160.34 75" fill="currentColor" aria-hidden="true"><path d="M62.43,0H20.08C8.99,0,0,8.99,0,20.08v34.84c0,11.09,8.99,20.08,20.08,20.08h6.02v-37.5h3.5v37.5h23.32v-37.5h3.5v37.5h26.11V20.1c0-11.1-9-20.1-20.1-20.1Z"/><path d="M140.26,0h-54.91v54.92c0,11.09,8.99,20.08,20.08,20.08h34.83c11.09,0,20.08-8.99,20.08-20.08V20.09c0-11.09-8.99-20.09-20.09-20.09ZM112.81,32.6c-2.07,0-3.75-1.68-3.75-3.75s1.68-3.75,3.75-3.75,3.75,1.68,3.75,3.75-1.68,3.75-3.75,3.75Z"/></svg><span>Millie Dayaram</span></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="index.html#work" aria-current="page">Work</a></li>
-          <li><a href="index.html#approach">About</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
-          <li><a href="resume.pdf">Resume</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="millie-dayaram-resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </nav>
+      <a class="site-header__extra" href="https://www.linkedin.com/in/millie-dayaram" target="_blank" rel="noopener">LinkedIn</a>
     </header>
 
-    <main id="main" class="wrap cs-layout">
+    <main id="main" class="wrap">
+      <!-- On wide screens: page links and tl;dr down the left, heading and case study in the
+           column beside them. On tablets and phones everything stacks. -->
+      <div class="cs-layout">
+      <div class="cs-head">
+      <section class="cs-hero cs-hero--tile" id="overview" data-section="Overview" aria-labelledby="cs-title">
+        <!-- Fills the screen and stays still while the page scrolls up over it -->
+        <div class="cs-hero__stage">
+        <!-- Image behind the heading: the same one as the home page, with the same orange filter -->
+        <div class="cs-hero__bg strip__tile strip__tile--strava" aria-hidden="true">
+          <img class="strip__mockup" src="images/strava/strava-project-placeholder.png" alt="">
+        </div>
+        <div class="cs-hero__text">
+          <a class="pill pill--quiet" href="index.html#work" aria-label="Back to all work"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg> Back</a>
+          <h1 class="cs-hero__title" id="cs-title">Rethinking fitness data</h1>
+          <p class="cs-hero__summary"><span class="todo">Redesigning privacy settings so people can see and control what a fitness app does with their data.</span></p>
+        </div>
+        </div><!-- /cs-hero__stage -->
+        <!-- Mockup: HIDDEN for now. To bring it back, delete the word "hidden" below. -->
+        <div hidden class="cs-hero__media">
+          <img class="cs-hero__img" src="images/strava/strava-iphone-mockup.png" alt="The redesigned Strava app shown on an iPhone.">
+        </div>
+      </section>
+
+      <dl class="cs-facts">
+        <div><dt>Role</dt><dd>Solo Project</dd></div>
+        <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+        <div><dt>Methods</dt><dd>User Research<br>Usability Testing<br>Prototyping<br>UI/UX</dd></div>
+      </dl>
+
+      </div><!-- /cs-head -->
+
+      <div class="cs-side">
+      <nav class="side-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work" aria-current="page">Work</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="millie-dayaram-resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </nav>
+
       <!-- Case study contents: stays beside the page as you scroll and highlights
            the section you're reading. Each link points to a section's id. -->
       <nav class="toc" aria-label="Case study contents">
@@ -49,27 +96,13 @@
         </ol>
       </nav>
 
+      </div><!-- /cs-side -->
+
       <div class="cs-body">
-      <section class="cs-hero" id="overview" data-section="Overview" aria-labelledby="cs-title">
-        <div class="cs-hero__text">
-          <h1 class="cs-hero__title" id="cs-title">Strava App Redesign</h1>
-          <p class="cs-hero__summary"><span class="todo">Redesigning privacy settings so people can see and control what a fitness app does with their data.</span></p>
-          <a class="pill pill--quiet" href="index.html#work">Back to all work</a>
-        </div>
-        <div class="cs-hero__media">
-          <img class="cs-hero__img" src="images/strava/strava-iphone-mockup.png" alt="The redesigned Strava app shown on an iPhone.">
-        </div>
-      </section>
 
-      <dl class="cs-facts">
-        <div><dt>Role</dt><dd>Solo Project</dd></div>
-        <div><dt>Timeline</dt><dd>4 weeks</dd></div>
-        <div><dt>Tool</dt><dd>Figma</dd></div>
-        <div><dt>Methods</dt><dd>User Research<br>Usability Testing<br>Prototyping<br>UI/UX</dd></div>
-      </dl>
 
-      <section class="cs-section" data-section="Challenge" aria-labelledby="problem">
-        <h2 id="problem">The challenge</h2>
+      <section class="cs-section" data-section="Overview" aria-labelledby="problem">
+        <h2 id="problem">Overview <!-- <span class="cs-quote"><span class="cs-quote__soft">“I want to use the app</span> but...”</span> --></h2>
         <div>
           <div class="cs-sub">
             <h3 class="cs-sub__title">Problem</h3>
@@ -78,8 +111,8 @@
           </div>
 
           <div class="cs-sub">
-            <h3 class="cs-sub__title">The User Experience</h3>
-            <p>During the onboarding process, users are told in small greyed out lettering that their privacy settings are set to <strong>'public' by default</strong>. After conducting independent research through external sources and interviews, it appeared that <strong>many people forgot</strong> to personalize their privacy settings until there was an incident</strong> (ex. one person had a stranger comment on her workout).</p>
+            <h3 class="cs-sub__title">The user experience</h3>
+            <p>During the onboarding process, users are told in small greyed out lettering that their privacy settings are set to <strong>'public' by default</strong>. After conducting independent research through external sources and interviews, it appeared that <strong>many people forgot</strong> to personalize their privacy settings until there was an incident</strong> (e.g. one person had a stranger comment on her workout).</p>
           
              <!-- Before screens: put each image straight in the <figure> (not inside a
                  <div class="ph">), so it isn't wrapped in the placeholder frame -->
@@ -108,6 +141,24 @@
 
           <div class="cs-sub">
             <h3 class="cs-sub__title">Solution</h3>
+            <!-- The three solutions, numbered. Edit the titles and sentences to match your work. -->
+            <ul class="highlights">
+              <li>
+                <p class="highlights__label">Solution 1</p>
+                <h4 class="highlights__title">Onboarding</h4>
+                <p>Users can set privacy settings during the onboarding process, making them aware of what and how Strava is using their data from the very beginning.</p>
+              </li>
+              <li>
+                <p class="highlights__label">Solution 2</p>
+                <h4 class="highlights__title">More controls</h4>
+                <p>Users are given more options when deciding who can see their content. Adding an 'Only You' option to all content.</p>
+              </li>
+              <li>
+                <p class="highlights__label">Solution 3</p>
+                <h4 class="highlights__title">Private by default</h4>
+                <p>All privacy settings are private by default, instead of public.</p>
+              </li>
+            </ul>
             <!-- Video: plays on its own (muted, looping) when it scrolls into view and
                  pauses when it scrolls away. To swap it, export an .mp4 (H.264) to
                  images/strava/ and change the src below. -->
@@ -129,21 +180,6 @@
 
             <p>The redesigned flow increased feelings of autonomy for 80% of users. Users also felt they had greater control over their content, shifting their perception from feeling like victims of the system to active stakeholders.</p>
 
-            <!-- Three solution highlights. Edit the titles and sentences to match your work. -->
-            <ul class="highlights">
-              <li>
-                <h4 class="highlights__title">Onboarding</h4>
-                <p>Users can set privacy settings during the onboarding process, making them aware of what and how Strava is using their data from the very beginning.</p>
-              </li>
-              <li>
-                <h4 class="highlights__title">More Controls</h4>
-                <p>Users are given more options when deciding who can see their content. Adding an 'Only You' option to all content.</p>
-              </li>
-              <li>
-                <h4 class="highlights__title">Private By Default</h4>
-                <p>All privacy settings are private by default, instead of public.</p>
-              </li>
-            </ul>
           </div>
         </div>
       </section>
@@ -152,18 +188,17 @@
         <h2 id="discover">Discover</h2>
         <div>
           <!-- Overview: 1–3 sentences on what you set out to learn and how -->
-          <p class="cs-lead"><span class ="todo">Understanding the link between users' willingness to share data and the apps they adopt</span></p>
-
+          
           <div class="cs-sub">
-            <h3 class="cs-sub__title">Empathy interviews</h3>
-            <p>In order to understand how users engaged with privacy settings on Strava, I conducted empathy interviews with four participants to gain qualitative insight into their perceptions and behaviours surrounding data privacy.</p>
+          
+            <p>To understand how and why users engaged with privacy settings on their fitness apps, I conducted empathy interviews. With this research method, my goal was to have frank, open-ended conversations guided by the user.</p>
             <!-- <div class="ph ph--wide">Interview photo or notes · images/strava/discover-interviews.jpg</div> -->
           </div>
 
           <div class="cs-sub">
             <h3 class="cs-sub__title">Participants</h3>
-            <p>I conducted interviews with 4 participants. Interviews were semi-structured with no fixed script. Each interview was approximately 30-45 minutes long.</p>
-            <p><span>Due to time constraints, I was only able to interview subjects within a specific demographic. However, if given more time, I would hope to interview more people across a broad spectrum of ages and experience to better reflect Strava’s user demographic as well as the general public's view of data transparency within fitness tracking apps.</span></p>
+            <p>I conducted interviews with four participants. Interviews were semi-structured with no fixed script. Each interview was approximately 30-45 minutes long.</p>
+            <!--<p><span>Due to time constraints, I was only able to interview subjects within a specific demographic. However, if given more time, I would hope to interview more people across a broad spectrum of ages and experience to better reflect Strava’s user demographic as well as the general public's view of data transparency within fitness tracking apps.</span></p> -->
             <!-- One card per participant. Copy a <li> … </li> to add more, or delete extras. -->
             <ul class="people">
               <li>
@@ -185,9 +220,11 @@
             </ul>
           </div>
 
+          <p class="cs-quote cs-quote--block"><span class="cs-quote__soft">“I thought it was always private until a</span> stranger commented on my workout”</p>
+
           <div class="cs-sub">
             <h3 class="cs-sub__title">Insights</h3>
-            <p>Once the onboarding process was complete, it never crossed their minds to locate them, even though the setup had very little to do with setting privacy preferences. One user thought the company would <strong>automatically ask them for permission</strong> if they wanted to make something public. Another user never thought about it because they rarely went to the 'Settings' menu.</p>
+            <p>Once the Strava onboarding process was complete, it never crossed their minds to locate them, even though the setup had very little to do with setting privacy preferences. One user thought the company would <strong>automatically ask them for permission</strong> if they wanted to make something public. Another user never thought about it because they rarely went to the 'Settings' menu.</p>
             <!-- Numbered insights: a short title, then a brief statement.
                  Copy an <li> … </li> to add another; the numbers update automatically. -->
             <ol class="findings">
@@ -212,11 +249,11 @@
         <h2 id="define">Define</h2>
         <div>
           <!-- Overview: 1–3 sentences on what this phase was for -->
-          <p class="cs-lead"><span class="todo">After gleaning key insights from the interviews, I began exploring ways I could redesign the app to address users' data & privacy concerns.</span></p>
+          <p>After gleaning key insights from the interviews, I began exploring ways I could redesign the app to address users' data & privacy concerns.</p>
 
           <div class="cs-sub">
             <h3 class="cs-sub__title">Guerrilla research</h3>
-            <p><span>As I only had four weeks to complete the project from start-to-finish, the Guerrilla Research method allowed me to test quickly so that I could continuously iterate. Since I was able to test the design frequently, this gave me the opportunity to gather insights from multiple people. I sketched two different onboarding experiences and tested them with users:</span></p>
+            <p><span>The Guerrilla Research method allowed me to test quickly so that I could continuously iterate. Since I was able to test the design frequently, this gave me the opportunity to gather insights from multiple people. I sketched two different onboarding experiences and tested them with users:</span></p>
             <!-- <div class="ph ph--wide">Guerrilla research photo or notes · images/strava/define-guerrilla.jpg</div> -->
           </div>
           <br> 
@@ -230,9 +267,8 @@
                 <!-- <p><span class="todo">Optional second paragraph: what it told you about the problem.</span></p> -->
               </article>
               <article class="xp__card">
-                <h3 class="xp__title">Experience 2</h3>
+                <h3 class="xp__title"><span class="xp__pick">Experience 2</span> <span class="xp__note">(most liked by participants)</span></h3>
                 <p><span>Set privacy preferences as part of the onboarding experience.</span></p>
-                <p>(Most liked by participants)</p>
               </article>
             </div>
 
@@ -271,7 +307,7 @@
         <h2 id="develop">Develop</h2>
         <div>
           <!-- Overview: 1–3 sentences on how you turned your findings into designs -->
-          <p class="cs-lead"><span class="todo">I created low fidelity prototypes and continued using Guerrilla testing to refine each iteration.</span></p>
+          <!-- <p class="cs-lead"><span class="todo">I created low fidelity prototypes and continued using Guerrilla testing to refine each iteration.</span></p> -->
 
           <div class="cs-sub">
             <h3 class="decision__title">Consistent privacy options</h3>
@@ -362,7 +398,7 @@
       <section class="cs-section" data-section="Deliver" aria-labelledby="deliver">
         <h2 id="deliver">Deliver</h2>
         <div>
-          <p class="cs-lead"><span class="todo">Creating the final design as a Figma prototype.</span></p>
+          <!-- <p class="cs-lead"><span class="todo">Creating the final design as a Figma prototype.</span></p> -->
 
           <!-- Solution: interactive Figma prototype -->
           <div class="cs-sub proto">
@@ -381,7 +417,8 @@
       <section class="cs-section" data-section="Feedback" aria-labelledby="feedback">
         <h2 id="feedback">Feedback</h2>
         <div>
-          <p class="cs-lead"><span class="todo">The response from users:</span></p>
+          <div class="cs-sub">
+          <h3 class="cs-sub__title">The response from users</h3>
 
           <!-- Feedback stat cards: a big headline, a short label, then a sentence or two.
                Copy an <li> … </li> to add another. -->
@@ -397,7 +434,8 @@
               <p>Guerrilla testing showed that users felt more comfortable with the redesigned app’s approach to their data. Notably, only two participants, who are uneasy about sharing health data through apps, said they would never download a fitness app.</p>
             </li>
           </ul>
-          
+          </div>
+
           <!-- <p class="quotes__after"><span class="todo">What you changed, or would change, because of this feedback.</span></p> -->
         </div>
       </section>
@@ -405,20 +443,20 @@
       <section class="cs-section" data-section="Reflection" aria-labelledby="reflection">
         <h2 id="reflection">Reflection</h2>
         <div>
-          <p class="cs-lead"><span class="todo">What I learned from this experience.</span></p>
+          <!--<p class="cs-lead"><span class="todo">What I learned from this experience.</span></p> -->
 
           <div class="cs-sub">
-            <h3 class="cs-sub__title">Balancing User and Company Interests</h3>
+            <h3 class="cs-sub__title">Balancing user and company interests</h3>
             <p><span>As a designer I often feel constrained when designing something for the company and user. This project helped me understand that this imbalance is a part of the process as a designer. Moving forward, I want to get better at navigating how to balance the needs of different stakeholders.</span></p>
           </div>
 
           <div class="cs-sub">
-            <h3 class="cs-sub__title">Research Results</h3>
+            <h3 class="cs-sub__title">Research results</h3>
             <p><span>I know that each person has their own unique perspective, but some interview results still managed to surprise me. This just reinforced the idea that user research is crucial for making informed design decisions.</span></p>
           </div>
 
           <div class="cs-sub">
-            <h3 class="cs-sub__title">Timing is Everything</h3>
+            <h3 class="cs-sub__title">Timing is everything</h3>
             <p><span>Planning is important, especially with such a short timeline. If I could do this again, I would place greater emphasis on interviewing a larger group of people. This would allow me to get a better understanding of a) how people are using the app, and b) how to better address their privacy concerns.</span></p>
           </div>
         </div>
@@ -427,11 +465,12 @@
       <nav class="cs-next" aria-label="Next case study">
         <div>
           <p>Next case study</p>
-          <a class="cs-next__title" href="hiking-app.html">Hiking App Redesign</a>
+          <a class="cs-next__title" href="hiking-app.html">Beyond the trail</a>
         </div>
         <a class="pill" href="hiking-app.html">Read case study <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg></a>
       </nav>
       </div>
+      </div><!-- /cs-layout -->
     </main>
 
     <footer class="site-footer wrap band band--night">

@@ -12,16 +12,24 @@
   --ink-soft: #5e5e64;     /* secondary text */
   --rule: #c9c9c5;         /* lines and borders */
   --grid: rgba(27, 27, 29, 0.055); /* background column lines */
-  --accent: #cbe851;       /* lime: fills, highlights, the caret */
-  --accent-soft: #eef5cf;  /* pale lime: the tinted "Beyond design" band */
-  --accent-glow: rgba(203, 232, 81, 0.5);
-  --accent-ink: #4d5b0f;   /* dark olive: use this when green needs to be text */
+  --accent: #3d7eff;       /* electric blue: fills, highlights, the caret */
+  --accent-soft: #e4edff;  /* pale blue: the tinted "Beyond design" band */
+  --accent-glow: rgba(61, 126, 255, 0.5);
+  --accent-ink: #1c4fc4;   /* deeper blue: use this when blue needs to be text */
   --night: #1d1f16;        /* the dark band behind Contact and the footer */
   --night-soft: #b7bba6;   /* secondary text on the dark band */
+  --on-accent: #1b1b1d;    /* text that sits on the accent colour */
+  --surface: #fff;         /* cards (e.g. the "How I design" list) */
+  --ba-before: #e8e8e5;    /* the grey "Before" panels */
 
   /* Type */
-  --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;   /* body text */
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; /* smaller headings and labels */
+  /* Mezzotint (titles) and Sets Grotesk (everything else), from Adobe Fonts (kit pon5zqo, linked in each page's <head>).
+     Sets Grotesk comes in versions drawn for different text sizes, in regular (400) and bold (700). */
+  --title: "mezzotint-cf", Georgia, serif;                          /* Heading 1: the main title on each page */
+  --display: "sets-grotesk-l", "Helvetica Neue", Arial, sans-serif; /* other big headings and numbers */
+  --heading: "sets-grotesk-m", "Helvetica Neue", Arial, sans-serif; /* smaller headings */
+  --sans: "sets-grotesk-s", "Helvetica Neue", Arial, sans-serif;    /* body text */
+  --label: "sets-grotesk-xs", "Helvetica Neue", Arial, sans-serif;  /* small labels */
 
   /* Type scale (fluid) */
   --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
@@ -70,7 +78,7 @@ h1, h2, h3 {
   line-height: 1.06;
 }
 
-::selection { background: var(--accent); color: var(--ink); }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 :focus-visible {
   outline: 2px solid var(--ink);
@@ -99,15 +107,8 @@ h1, h2, h3 {
   white-space: nowrap;
 }
 
-/* ---------- Background column grid (from reference 3) ---------- */
-.grid-lines {
-  position: fixed;
-  inset: 0 var(--rail) 0 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px);
-  background-size: 25% 100%;
-}
+/* ---------- Background column lines: switched off on every page ---------- */
+.grid-lines { display: none; }
 
 /* ---------- Vertical side rail (from reference 1) ---------- */
 .rail {
@@ -172,7 +173,7 @@ h1, h2, h3 {
   padding: 1rem 1.75rem;
   border: 1px solid var(--grid); /* same grey as the background column lines */
   border-radius: 50px;
-  background: rgba(243, 243, 241, 0.94);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   align-items: center;
@@ -208,16 +209,7 @@ h1, h2, h3 {
   flex-wrap: wrap;
   gap: 0.4rem 1.75rem;
 }
-.site-nav a {
-  text-decoration: none;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0 0.45em;
-  background-position: 0 88%;
-  background-repeat: no-repeat;
-  transition: background-size 0.25s ease;
-}
-.site-nav a:hover,
-.site-nav a[aria-current="page"] { background-size: 100% 0.45em; }
+.site-nav a { text-decoration: none; }
 
 /* ---------- Pill buttons (from reference 1) ---------- */
 .pill {
@@ -234,7 +226,7 @@ h1, h2, h3 {
   transition: background 0.2s ease, color 0.2s ease;
 }
 .pill svg { width: 1em; height: 1em; transition: transform 0.2s ease; }
-a.pill:hover { background: var(--accent); color: var(--ink); }
+a.pill:hover { background: var(--accent); color: var(--on-accent); }
 a.pill:hover svg { transform: translate(2px, -2px); }
 
 .pill--quiet {
@@ -249,7 +241,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   padding-bottom: clamp(4rem, 10vw, 9rem);
 }
 
-/* Remove the lime glow behind the intro */
+/* Remove the blue glow behind the intro */
 .hero::before { display: none;
 }
 
@@ -260,7 +252,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   word-spacing: -0.25em;
   max-width: none;
 }
-/* "calm and clear" gets a lime highlighter that swipes in once typing ends */
+/* "calm and clear" gets a blue highlighter that swipes in once typing ends */
 .hero__statement a {
   text-decoration: none;
   background-image: linear-gradient(var(--accent), var(--accent));
@@ -346,7 +338,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   padding-bottom: 1.25rem;
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
-.section-title h2 { font-size: var(--step-3); }
+.section-title h2 { font-size: clamp(2rem, 1.6rem + 1.7vw, 3.1rem); }   /* section headings: a little smaller than --step-3 */
 .section-title span { color: var(--ink-soft); font-size: var(--step--1); }
 
 /* ---------- Project rows ---------- */
@@ -563,8 +555,8 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] {
   background: var(--accent);
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--on-accent);
+  color: var(--on-accent);
 }
 .chip .chip__count { color: var(--ink-soft); margin-left: 0.35rem; }
 .chip[aria-pressed="true"] .chip__count { color: var(--accent-ink); }
@@ -620,7 +612,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   padding: 2.5rem 1rem 0.9rem;
   font-size: var(--step--1);
   color: var(--ink);
-  background: linear-gradient(to top, rgba(243, 243, 241, 0.96) 45%, rgba(243, 243, 241, 0));
+  background: linear-gradient(to top, color-mix(in srgb, var(--paper) 96%, transparent) 45%, transparent);
   transform: translateY(101%);
   transition: transform 0.3s ease;
 }
@@ -745,7 +737,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   place-items: center;
   padding: 0.5rem;
   text-align: center;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: 0.7rem;
   line-height: 1.3;
   color: var(--ink-soft);
@@ -805,7 +797,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .scrolly__text { display: grid; gap: 2.5rem; }
 .scrolly__count {
   margin: 0 0 0.75rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--accent-ink);
 }
@@ -816,9 +808,9 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 }
 .scrolly__detail { margin: 0; }
 .scrolly__detail dt {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
-  font-weight: 500;
+  font-weight: 700;
   margin-bottom: 0.35rem;
 }
 .scrolly__detail dd { margin: 0 0 1.1rem; max-width: 46ch; font-size: var(--step--1); line-height: 1.55; }
@@ -841,7 +833,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   height: var(--h);
   border: 3px solid var(--accent);
   border-radius: 12px;
-  /* thin olive line inside and out keeps the lime visible on light and dark screens */
+  /* thin deep blue line inside and out keeps the blue visible on light and dark screens */
   box-shadow:
     inset 0 0 0 1px var(--accent-ink),
     0 0 0 1px var(--accent-ink),
@@ -917,7 +909,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 
 /* Highlighted prompts stay readable on the dark cards */
 .results .todo,
-.stats .todo { color: var(--paper); background: linear-gradient(transparent 60%, rgba(203, 232, 81, 0.35) 60%); }
+.stats .todo { color: var(--paper); background: linear-gradient(transparent 60%, rgba(61, 126, 255, 0.35) 60%); }
 
 /* "How might we" question: a highlighted callout */
 .cs-hmw {
@@ -968,7 +960,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .journey__axis {
   position: absolute;
   left: 0.9rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: 0.8rem;
   color: var(--accent-ink);
   opacity: 0.7;
@@ -1003,7 +995,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .journey__tab:hover { background: rgba(255, 255, 255, 0.6); }
 .journey__tab[aria-current="step"] { background: var(--paper-raised); border-color: var(--accent-ink); }
 .journey__emoji { font-size: 2rem; line-height: 1; }
-.journey__feel { font-family: var(--mono); font-size: var(--step-0); font-weight: 500; }
+.journey__feel { font-family: var(--label); font-size: var(--step-0); font-weight: 700; }
 .journey__stage { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.3; }
 
 .journey__panel { padding-top: 2rem; }
@@ -1013,7 +1005,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .journey.is-live .journey__panel + .journey__panel { margin-top: 0; border-top: 0; }
 .journey__step {
   margin: 0 0 0.75rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
@@ -1027,7 +1019,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .journey__quote-feel {
   display: block;
   margin-top: 0.6rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   font-weight: 400;
   color: var(--accent-ink);
@@ -1058,7 +1050,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   padding: 0.55rem 1.1rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   cursor: pointer;
   list-style: none;
@@ -1072,9 +1064,9 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .journey__more[open] > .journey__cards { margin-top: 1rem; }
 .journey__card h5 {
   margin: 0 0 0.6rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0;
 }
 .journey__card--pain h5 { color: var(--accent); }
@@ -1129,9 +1121,9 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .compete__table tbody tr:last-child th,
 .compete__table tbody tr:last-child td { border-bottom: 0; }
 .compete__table thead th {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
-  font-weight: 500;
+  font-weight: 700;
 }
 .compete__table tbody th { font-weight: 400; }
 .compete__table .compete__us { background: var(--accent-soft); }
@@ -1139,11 +1131,11 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   display: inline-block;
   padding: 0.2rem 0.75rem;
   border-radius: 50px;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   border: 1px solid var(--accent-ink);
 }
-.rate--yes { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.rate--yes { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .rate--partly { background: var(--accent-soft); }
 .rate--no { background: transparent; color: var(--ink-soft); border-color: var(--rule); }
 
@@ -1217,13 +1209,13 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .rival__info { flex: 1; min-width: 0; }
 .rival__tag {
   margin: 0 0 0.35rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--accent-ink);
 }
 .rival__name { margin: 0 0 0.6rem; font-size: var(--step-1); font-weight: 400; }
 .rival__note { margin-bottom: 1.1rem; }
-.rival__sum { margin: 0 0 0.75rem; font-family: var(--mono); font-size: var(--step--1); }
+.rival__sum { margin: 0 0 0.75rem; font-family: var(--label); font-size: var(--step--1); }
 .rival__chart table { width: 100%; border-collapse: collapse; }
 .rival__chart th,
 .rival__chart td {
@@ -1233,7 +1225,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   font-size: var(--step--1);
   vertical-align: middle;
 }
-.rival__chart thead th { font-family: var(--mono); font-weight: 500; color: var(--ink-soft); }
+.rival__chart thead th { font-family: var(--label); font-weight: 700; color: var(--ink-soft); }
 .rival__chart tbody th { font-weight: 400; color: var(--ink); }
 .rival__chart tr:last-child th,
 .rival__chart tr:last-child td { border-bottom: 0; }
@@ -1241,7 +1233,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 
 .hscroll__progress { display: none; }
 .hscroll__hint {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
@@ -1277,7 +1269,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 }
 .cs-sub:has(> .hscroll) { min-width: 0; max-width: 100%; }
 
-.compete__title { margin: 2.5rem 0 0; font-family: var(--mono); font-size: var(--step--1); font-weight: 500; }
+.compete__title { margin: 2.5rem 0 0; font-family: var(--label); font-size: var(--step--1); font-weight: 700; }
 
 /* ---------- Hotspots: hover a + on the phone to see the issue (hiking: Challenge) ---------- */
 .hotspots { margin: 2rem 0 1rem; }
@@ -1292,7 +1284,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   height: auto;
   filter: drop-shadow(0 14px 20px rgba(27, 27, 29, 0.25));
 }
-/* lime box over the problem area while its issue is open */
+/* blue box over the problem area while its issue is open */
 .hot__mark { opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
 .hotspots[data-open="1"] .hot__mark[data-mark="1"],
 .hotspots[data-open="2"] .hot__mark[data-mark="2"],
@@ -1315,7 +1307,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   border: 2px solid var(--accent-ink);
   border-radius: 50%;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(27, 27, 29, 0.25);
   transition: transform 0.2s ease, background 0.2s ease;
@@ -1343,8 +1335,8 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 }
 @keyframes hot-pulse {
   0%   { box-shadow: 0 4px 12px rgba(27, 27, 29, 0.25), 0 0 0 0 var(--accent-glow); }
-  70%  { box-shadow: 0 4px 12px rgba(27, 27, 29, 0.25), 0 0 0 14px rgba(203, 232, 81, 0); }
-  100% { box-shadow: 0 4px 12px rgba(27, 27, 29, 0.25), 0 0 0 0 rgba(203, 232, 81, 0); }
+  70%  { box-shadow: 0 4px 12px rgba(27, 27, 29, 0.25), 0 0 0 14px rgba(61, 126, 255, 0); }
+  100% { box-shadow: 0 4px 12px rgba(27, 27, 29, 0.25), 0 0 0 0 rgba(61, 126, 255, 0); }
 }
 
 .hot__pop {
@@ -1372,31 +1364,31 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .hot.is-open { z-index: 3; }
 .hot__count {
   margin: 0 0 0.4rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--accent-ink);
 }
 .hot__title {
   margin: 0 0 0.9rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step-0);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.35;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .hot__detail { margin: 0; }
 .hot__detail dt {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--accent-ink);
 }
 .hot__detail dd { margin: 0.2rem 0 0.9rem; font-size: var(--step--1); line-height: 1.55; }
 .hot__detail dd:last-child { margin-bottom: 0; }
 .hotspots__hint {
   margin-top: 1rem;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
@@ -1407,7 +1399,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   height: 1.4em;
   border-radius: 50%;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 @media (hover: none) { .hotspots__hint { font-size: 0; } .hotspots__hint::after { content: "Tap each + to see the issue"; font-size: var(--step--1); } }
 
@@ -1466,9 +1458,9 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .ds__tile--tall { grid-row: span 3; }
 .ds__tile--tall img { max-width: 20rem; margin: auto; }
 .ds__label {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
-  font-weight: 500;
+  font-weight: 700;
   color: var(--ink);
 }
 @media (max-width: 720px) {
@@ -1485,7 +1477,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 .sketch > img { display: block; width: 100%; height: auto; }
 /* top row: same height, so each sketch grows in proportion to its shape */
 .sketch--phone-frame { flex-grow: 0.525; }
-.sketch--map-zoom { flex-grow: 1.703; }
+.sketch--map-zoom { flex-grow: 0.547; }   /* single map screen, 269 × 492 */
 /* bottom row: two tall screens, staggered */
 .sketches__row--bottom { justify-content: space-around; }
 .sketches__row--bottom .sketch { flex: 0 1 15rem; }
@@ -1627,7 +1619,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 /* ---------- Photography: a sideways strip on the dark band ---------- */
 .band--night .section-title { border-bottom-color: var(--paper); }
 .band--night .section-title span { color: var(--night-soft); }
-.band--night .todo { color: var(--paper); background: linear-gradient(transparent 60%, rgba(203, 232, 81, 0.35) 60%); }
+.band--night .todo { color: var(--paper); background: linear-gradient(transparent 60%, rgba(61, 126, 255, 0.35) 60%); }
 
 .photos__intro {
   font-weight: 300;
@@ -1656,7 +1648,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 .photos__btn svg { width: 1rem; height: 1rem; }
-.photos__btn:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.photos__btn:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .photos__btn:disabled { opacity: 0.3; cursor: default; }
 .photos__btn:focus-visible,
 .photos__track:focus-visible { outline-color: var(--accent); }
@@ -1708,7 +1700,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   font-size: var(--step--1);
 }
 .photos__title { color: var(--paper); }
-.photos__meta { font-family: var(--mono); color: var(--night-soft); }
+.photos__meta { font-family: var(--label); color: var(--night-soft); }
 @media (max-width: 720px) {
   .photos__track { --h: 20rem; }
   .photos__controls { display: none; }  /* swipe instead */
@@ -1852,7 +1844,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   padding: clamp(2.5rem, 6vw, 5rem) 0 0;
 }
 .cs-section h2 {
-  font-family: var(--mono);   /* IBM Plex Mono */
+  font-family: var(--display);
   font-size: var(--step-2);
   padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--accent-ink);
@@ -1876,9 +1868,9 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 /* Subsection headings (h3) on both case studies: one size everywhere */
 .cs-sub__title,
 .cs-sub h3.decision__title {
-  font-family: var(--mono);
+  font-family: var(--display);
   font-size: var(--step-1);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.3;
   margin: 0 0 1rem;
@@ -1915,7 +1907,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 }
 .people p { margin: 0; font-size: var(--step--1); color: var(--ink-soft); }
 .people .people__name {
-  font-family: var(--mono);
+  font-family: var(--display);
   font-size: var(--step-0);
   color: var(--ink);
   margin-bottom: 0.4rem;
@@ -2003,9 +1995,9 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   top: 1rem;
   padding: 0.35rem 0.85rem;
   border-radius: var(--radius);
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
-  background: rgba(251, 251, 250, 0.9);
+  background: color-mix(in srgb, var(--paper-raised) 90%, transparent);
   border: 1px solid var(--rule);
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -2063,7 +2055,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 
 /* Design decisions: heading, paragraph, then a before/after panel */
 
-/* Before / after: one panel split in two, grey for before and lime for after */
+/* Before / after: one panel split in two, grey for before and blue for after */
 .ba {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2084,7 +2076,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 2.5vw, 2rem);
   background: var(--accent-soft);
 }
-.ba__side:has(.ba__label:not(.ba__label--after)) { background: #e8e8e5; }
+.ba__side:has(.ba__label:not(.ba__label--after)) { background: var(--ba-before); }
 /* Before / After tag, then the description as plain text */
 .ba__label {
   display: flex;
@@ -2095,16 +2087,16 @@ a.pill:hover svg { transform: translate(2px, -2px); }
 }
 /* "Before" / "After" as plain text, the description in a pill (no border) */
 .ba__tag {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 .ba__label--after .ba__tag { color: var(--accent-ink); }
 .ba__desc {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--ink);
   max-width: 100%;               /* stays on one line where there's room */
@@ -2112,7 +2104,7 @@ a.pill:hover svg { transform: translate(2px, -2px); }
   border-radius: var(--radius);
   background: var(--paper-raised);
 }
-.ba__label--after .ba__desc { background: var(--accent); }
+.ba__label--after .ba__desc { background: var(--accent); color: var(--on-accent); }
 .ba__shot {
   display: block;
   width: 100%;
@@ -2218,7 +2210,7 @@ img.ba__shot {
   object-position: left top;
 }
 
-/* Feedback result cards: big lime headline, label, then readable body text */
+/* Feedback result cards: big blue headline, label, then readable body text */
 .results {
   list-style: none;
   margin: 0;
@@ -2235,15 +2227,15 @@ img.ba__shot {
 }
 .results p { margin: 0; }
 .results__big {
-  font-family: var(--mono);
+  font-family: var(--display);
   font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--accent);
 }
 .results__label {
   margin-top: 0.6rem !important;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--paper);
 }
@@ -2276,10 +2268,10 @@ img.ba__shot {
   font-size: var(--step-1);
   line-height: 1.4;
 }
-.quotes .todo { color: var(--paper); background: linear-gradient(transparent 60%, rgba(203, 232, 81, 0.35) 60%); }
+.quotes .todo { color: var(--paper); background: linear-gradient(transparent 60%, rgba(61, 126, 255, 0.35) 60%); }
 .quotes__who {
   margin: 1.25rem 0 0;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   color: var(--accent);
 }
@@ -2336,8 +2328,8 @@ img.ba__shot {
   place-items: center;
   border-radius: 50%;
   background: var(--accent);
-  font-family: var(--mono);
-  font-weight: 500;
+  font-family: var(--label);
+  font-weight: 700;
   font-size: var(--step-0);
 }
 .findings h4.findings__title {
@@ -2365,10 +2357,10 @@ img.ba__shot {
 }
 .stats p { margin: 0 auto; }
 .stats__num {
-  font-family: var(--mono);
+  font-family: var(--display);
   font-size: clamp(2.6rem, 1.8rem + 2.8vw, 4.2rem);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
   margin-bottom: 0.9rem !important;
@@ -2501,20 +2493,19 @@ img.screens__shot {
 }
 .cs-next a.cs-next__title:hover { color: var(--accent-ink); }
 
-/* ---------- All headings in IBM Plex Mono ---------- */
+/* ---------- All headings: Sets Grotesk L ---------- */
 h1, h2, h3, h4,
 .cs-next a.cs-next__title {
-  font-family: var(--mono);
+  font-family: var(--display);
   font-weight: 400;
-  letter-spacing: -0.03em; /* mono is wide; a little tightening keeps big headings compact */
+  letter-spacing: -0.02em;
 }
 .contact__big,
-.section-title h2 { letter-spacing: -0.04em; }
-/* Mono runs wider, so the intro title steps down a little to keep it compact */
+.section-title h2 { letter-spacing: -0.03em; }
 .hero__statement { font-size: clamp(2.2rem, 1.3rem + 3.75vw, 5rem); font-weight: 600; max-width: none; }
 .cs-hero__title { font-size: clamp(2.2rem, 1.5rem + 3.2vw, 4.6rem); }
 
-/* ---------- Smaller headings and labels in IBM Plex Mono ---------- */
+/* ---------- Smaller headings and labels: Sets Grotesk XS ---------- */
 .section-title span,
 .project__when,
 .pnr dt,
@@ -2526,7 +2517,7 @@ h1, h2, h3, h4,
 .contact__grid h3,
 .cs-facts dt,
 .cs-next p {
-  font-family: var(--mono);
+  font-family: var(--label);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -2534,7 +2525,7 @@ h1, h2, h3, h4,
 .inspo h4,
 .lately dt,
 .background h3,
-.contact__grid h3 { font-weight: 500; }
+.contact__grid h3 { font-weight: 700; }
 .inspo h4,
 .background h3 { font-size: var(--step-0); }
 .life__subhead { font-size: var(--step-1); }
@@ -2557,8 +2548,8 @@ h1, h2, h3, h4,
 }
 .toc__title {
   margin: 0 0 1.25rem;
-  font-family: var(--mono);
-  font-weight: 500;
+  font-family: var(--display);
+  font-weight: 700;
   font-size: var(--step-1);
   letter-spacing: -0.02em;
 }
@@ -2574,7 +2565,7 @@ h1, h2, h3, h4,
   padding: 0.35rem 0.6rem;
   margin-left: -0.6rem;
   border-radius: var(--radius);
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: var(--step--1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2585,13 +2576,13 @@ h1, h2, h3, h4,
 .toc__list > li > a:hover { color: var(--ink); }
 .toc__list > li > a[aria-current="location"] {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 /* Subheadings: tucked away, then slide open under the section you're in */
 .toc {
   max-height: calc(100vh - 8.5rem);
-  margin-left: -0.75rem;     /* room so the lime pill isn't clipped */
+  margin-left: -0.75rem;     /* room so the blue pill isn't clipped */
   padding-left: 0.75rem;
   overflow-y: auto;
   scrollbar-width: none;
@@ -2638,7 +2629,7 @@ h1, h2, h3, h4,
     z-index: 12;
     margin: 0.75rem calc(-1 * var(--gutter)) 0;
     padding: 0.5rem var(--gutter);
-    background: rgba(243, 243, 241, 0.94);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--grid);
@@ -2692,7 +2683,6 @@ h1, h2, h3, h4,
 @media (max-width: 720px) {
   :root { --rail: 0px; }
   .rail { display: none; }
-  .grid-lines { background-size: 50% 100%; }
 
   .site-header.wrap {
     flex-direction: column;
@@ -2762,15 +2752,7 @@ h1, h2, h3, h4,
   text-decoration: none;
 }
 .site-nav ul { gap: 0.4rem 2.5rem; justify-content: center; }
-.site-header__extra {
-  justify-self: end;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0 0.45em;
-  background-position: 0 88%;
-  background-repeat: no-repeat;
-  transition: background-size 0.25s ease;
-}
-.site-header__extra:hover { background-size: 100% 0.45em; }
+.site-header__extra { justify-self: end; }
 
 @media (max-width: 720px) {
   .site-header.wrap {
@@ -2794,7 +2776,7 @@ h1, h2, h3, h4,
   display: inline-block;
   border: 1px solid transparent;
   border-radius: 999px;
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  transition: color 0.2s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
 }
 .site-header.is-stuck {
   background: transparent;
@@ -2810,22 +2792,12 @@ h1, h2, h3, h4,
 .site-header.is-stuck .site-header__extra {
   pointer-events: auto;
   padding: 0.5rem 1.15rem;
-  background-color: rgba(243, 243, 241, 0.92);
+  background-color: color-mix(in srgb, var(--paper) 92%, transparent);
   border-color: var(--grid);
   box-shadow: 0 6px 18px -10px rgba(27, 27, 29, 0.3);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
-/* hover: fill the pill with lime instead of the underline swipe */
-.site-header.is-stuck .site-nav a,
-.site-header.is-stuck .site-header__extra { background-image: none; }
-.site-header.is-stuck .site-nav a:hover,
-.site-header.is-stuck .site-header__extra:hover,
-.site-header.is-stuck .site-nav a[aria-current="page"] {
-  background-color: var(--accent);
-  border-color: var(--accent);
-}
-
 @media (max-width: 720px) {
   .site-header.is-stuck .site-header__name,
   .site-header.is-stuck .site-nav a,
@@ -2842,7 +2814,7 @@ h1, h2, h3, h4,
 .approach__body strong {
   font-weight: 600;
   color: var(--ink);
-  background: linear-gradient(transparent 58%, var(--accent) 58%);   /* lime marker under key words */
+  background: linear-gradient(transparent 58%, var(--accent) 58%);   /* blue marker under key words */
 }
 .approach__lead {
   padding-left: 1.25rem;
@@ -2853,7 +2825,7 @@ h1, h2, h3, h4,
   counter-increment: approach;
   border: 1px solid var(--grid);
   border-radius: 22px;
-  background: #fff;
+  background: var(--surface);
   padding: 0 1.4rem;
   margin-bottom: 0.75rem;
   overflow: hidden;
@@ -2874,13 +2846,13 @@ h1, h2, h3, h4,
   height: 2.3rem;
   margin-right: 0.25rem;
   border-radius: 50%;
-  font-family: var(--mono);
+  font-family: var(--label);
   font-size: 0.8rem;
   color: var(--accent-ink);
   background: var(--accent-soft);
   transition: background-color 0.35s ease, color 0.35s ease;
 }
-.accordion details[open] summary::before { background: var(--accent); color: var(--ink); }
+.accordion details[open] summary::before { background: var(--accent); color: var(--on-accent); }
 .accordion summary { justify-content: flex-start; }
 .accordion summary svg {
   margin-left: auto;
@@ -2894,5 +2866,1736 @@ h1, h2, h3, h4,
 .accordion details p { padding: 0 0 1.4rem 3.55rem; }
 /* chevron flips at the start of closing, not the end */
 .accordion details.is-closing summary svg { transform: none; background: var(--paper); }
-.accordion details.is-closing { background: #fff; border-color: var(--grid); }
+.accordion details.is-closing { background: var(--surface); border-color: var(--grid); }
 .accordion details.is-closing summary::before { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* Arrow in the intro ("nurse → interaction designer"):
+   a long arrow on a blue highlighter block, matching "complex things feel simple" */
+.hero__arrow {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.85em;
+  margin: 0 0.05em;
+  vertical-align: -0.04em;
+  border-radius: 0.1em;
+  background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20' fill='none' stroke='%231b1b1d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h52M46 3l9 7-9 7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 74% auto;
+  background-position: 45% 50%;
+  color: transparent;            /* the → character stays for typing and copy/paste; the drawn arrow replaces it */
+  overflow: hidden;
+  transform: rotate(-3deg);
+}
+/* hidden until the typing reaches it */
+.hero__statement.is-typing .hero__arrow:not(:has(.is-on)) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__arrow { animation: arrow-pop 0.5s cubic-bezier(0.34, 1.5, 0.64, 1) both; }
+  .hero__statement:not(.is-typing) .hero__arrow { animation: none; }
+  .hero__statement:not(.is-typing) .hero__arrow:hover { animation: arrow-nudge 0.8s ease-in-out infinite; }
+}
+@keyframes arrow-pop {
+  from { transform: rotate(-3deg) scaleX(0.2); transform-origin: left center; }
+  to   { transform: rotate(-3deg) scaleX(1);   transform-origin: left center; }
+}
+/* the arrow slides forward inside its block, like it's pointing the way */
+@keyframes arrow-nudge {
+  0%, 60%, 100% { background-position: 45% 50%; }
+  72%           { background-position: 85% 50%; }
+  84%           { background-position: 45% 50%; }
+  92%           { background-position: 65% 50%; }
+}
+.nowrap { white-space: nowrap; }   /* keeps "nurse" and the arrow on the same line */
+
+/* Hover: flip the colours, with a dark block and a blue arrow */
+.hero__arrow {
+  transition: background-color 0.25s ease;
+}
+.hero__arrow:hover {
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20' fill='none' stroke='%233d7eff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h52M46 3l9 7-9 7'/%3E%3C/svg%3E");
+}
+
+/* Cursor label ("Go to LinkedIn") that replaces the pointer over teammate links */
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor-label, .has-cursor-label * { cursor: none; }
+}
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  margin: -1.1rem 0 0 -0.6rem;              /* sits right on the pointer's tip */
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--label);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: none;                         /* appears instantly, right where the pointer is */
+}
+.cursor-label.is-on { opacity: 1; visibility: visible; }
+
+/* Gallery: no border or frame around the photos */
+.gallery__open .ph {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.gallery__open img { border: 0; }
+
+/* ===================== Making the page more interesting ===================== */
+
+/* --- 2. Reveal on scroll (the script adds .reveal, then .is-visible) --- */
+.reveal { opacity: 0; }
+.reveal.is-visible {
+  animation: reveal-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both;
+}
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 28px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* --- 3. Project images: tilt on hover, with a "View case study" pill as the cursor --- */
+.project__media.has-cursor-label { cursor: none; }
+.project__media .project__img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.project__media.has-cursor-label:hover .project__img {
+  transform: rotate(-2.5deg) scale(1.04);
+}
+.project--flip .project__media.has-cursor-label:hover .project__img {
+  transform: rotate(2.5deg) scale(1.04);
+}
+
+/* --- 4. Quick-facts strip under the intro --- */
+.quick-facts {
+  list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 1.1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--label);
+  font-size: var(--step--1);
+  color: var(--ink);
+}
+.quick-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.quick-facts li::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.quick-facts strong { font-weight: 600; }
+
+/* ===================== Colour modes =====================
+   Dark is the default on every page (data-theme="dark" on <html>).
+   The sun button in the top right switches to light, which uses the
+   colours at the top of this file. */
+
+/* Dark: deep olive-black with the electric blue accent */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #14150f;
+  --paper-raised: #1d1f17;
+  --ink: #ecede4;
+  --ink-soft: #a7aa98;
+  --rule: #3a3d30;
+  --grid: rgba(236, 237, 228, 0.06);
+  --accent: #3d7eff;
+  --accent-soft: #14233f;
+  --accent-glow: rgba(61, 126, 255, 0.22);
+  --accent-ink: #86aeff;
+  --night: #0b0c07;
+  --night-soft: #a3a693;
+  --on-accent: #1b1b1d;
+  --surface: #1d1f17;
+  --ba-before: #23251c;
+}
+/* blue highlight under the intro phrase stays readable on dark */
+:root[data-theme="dark"] .hero__statement a { background-image: linear-gradient(rgba(61, 126, 255, 0.45), rgba(61, 126, 255, 0.45)); }
+/* cards and pills that are blue keep dark text */
+:root[data-theme="dark"] .accordion details[open],
+:root[data-theme="dark"] .accordion details[open] p { color: var(--ink); }
+:root[data-theme="dark"] .accordion details[open] { background: var(--accent-soft); }
+:root[data-theme="dark"] .marquee { color: var(--on-accent); }
+
+/* anything blue keeps dark text and icons in every mode */
+.accordion details[open] summary::before,
+.accordion details[open] summary svg,
+:root[data-theme="dark"] .accordion details[open] summary::before { background: var(--accent); }
+
+/* dark bands (Contact, footer) keep light text in dark mode:
+   inside them, "paper" means the light text colour */
+:root[data-theme="dark"] .band--night { --paper: #ecede4; }
+
+/* smooth fade between modes */
+body, .site-header.wrap, .accordion details, .project__img { transition: background-color 0.4s ease, color 0.4s ease; }
+
+/* ---- the switcher ---- */
+.theme-switch {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.theme-switch button {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.theme-switch button:hover { color: var(--ink); background: var(--grid); }
+.theme-switch button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.theme-switch svg { width: 1.05rem; height: 1.05rem; }
+.theme-switch button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .theme-switch { left: 0.6rem; bottom: 0.6rem; }
+  .theme-switch button { width: 1.9rem; height: 1.9rem; }
+}
+
+/* Colour switcher in the top-right of the nav, next to LinkedIn */
+.site-header__end {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.site-header .theme-switch {
+  position: static;
+  padding: 0.2rem;
+  pointer-events: auto;          /* stays clickable while the nav floats as pills */
+}
+.site-header .theme-switch button { width: 1.85rem; height: 1.85rem; }
+.site-header .theme-switch svg { width: 0.95rem; height: 0.95rem; }
+@media (max-width: 720px) {
+  .site-header__end { grid-column: 2; grid-row: 1; gap: 0.6rem; }
+  .site-header .theme-switch button { width: 1.6rem; height: 1.6rem; }
+}
+@media (max-width: 720px) {
+  .site-header__name { white-space: nowrap; font-size: var(--step--1); }
+  .site-header.is-stuck .site-header__name,
+  .site-header.is-stuck .site-header__extra { padding: 0.35rem 0.7rem; }
+}
+
+/* "Beyond design" opening: Spotify playlist on the left, intro words on the right */
+.life__top {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.life__top .life__intro { margin: 0; max-width: 30ch; }
+.life__label {
+  margin: 0 0 0.75rem;
+  font-family: var(--label);
+  font-size: var(--step--1);
+  color: var(--accent-ink);
+}
+.life__player {
+  display: block;
+  width: 100%;
+  height: 352px;
+  border: 0;
+  border-radius: 14px;
+}
+@media (max-width: 860px) {
+  .life__top { grid-template-columns: 1fr; }
+  .life__top .life__intro { order: -1; }    /* on phones the words come first */
+  .life__player { height: 232px; }
+}
+
+/* Arrow: no movement on hover (the colour flip stays) */
+.hero__statement .hero__arrow:hover { animation: none !important; }
+
+/* ===================== Home page showcase =====================
+   Title pinned left · projects scroll through the middle · index pinned right.
+   The endless loop and curved sides are in script.js (section 15b). */
+.home { --rail: 0px; --nav-h: 5.5rem; }
+.home .rail { display: none; }
+/* nav runs edge to edge so your name sits in the top left corner */
+.home .site-header.wrap {
+  width: auto;
+  max-width: none;
+  margin: 0 var(--gutter);
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40vw minmax(0, 17vw);
+  column-gap: 1.5rem;
+  padding: 0 var(--gutter);
+}
+#work.showcase { padding-top: 0; }
+.showcase__side {
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+.showcase__title {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-left: -0.05em;          /* lines the big letters up with the small text */
+}
+.showcase__intro {
+  margin: 1.5rem 0 0;
+  max-width: 34ch;
+  font-size: var(--step-0);
+  line-height: 1.4;
+}
+.showcase__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3.5rem;
+  margin: 0;
+}
+.showcase__facts dt,
+.showcase__index h2 {
+  font-family: var(--sans);
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.showcase__facts dd { margin: 0; }
+.showcase__facts a,
+.showcase__index a { text-decoration: none; }
+.showcase__facts a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.showcase__side--right { text-align: right; }
+.showcase__index { margin-block: auto; }
+.showcase__index h2 { margin-bottom: 0.6rem; }
+.showcase__index ul { list-style: none; margin: 0; padding: 0; }
+.showcase__index li + li { margin-top: 0.25rem; }
+.showcase__index a {
+  color: var(--ink-soft);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0 0.45em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease, color 0.25s ease;
+}
+.showcase__index a:hover,
+.showcase__index a.is-current { color: var(--ink); background-size: 100% 0.45em; }
+:root[data-theme="dark"] .showcase__index a {
+  background-image: linear-gradient(rgba(61, 126, 255, 0.35), rgba(61, 126, 255, 0.35));
+}
+.showcase__year { margin: auto 0 0; max-width: none; }
+
+/* The strip of projects */
+.strip-window { overflow-y: clip; }     /* the strip drifts inside this, so it never slides over the text above */
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.strip__link { display: block; text-decoration: none; }
+.strip__tile {
+  position: relative;
+  display: block;
+  height: clamp(20rem, 58vh, 44rem);
+  overflow: hidden;
+}
+.strip__link:focus-visible { outline-offset: -2px; }
+/* background colour behind each project */
+.strip__tile { container-type: size; color: #1b1b1d; }   /* sizes below follow the tile, not the screen */
+.strip__tile--chequemate { background: #c9c9c9; }
+.strip__tile--strava { background: #e0e0e0; }
+.strip__tile--hiking { background: #e0e0e0; }
+
+/* Title and description, on the left */
+.strip__text {
+  position: absolute;
+  z-index: 1;
+  top: 9cqh;
+  left: 6.5cqw;
+  display: block;
+}
+.strip__title {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 5.4cqw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.strip__title b { display: block; font-weight: 700; }     /* bold first line, regular second line */
+.strip__desc {
+  display: block;
+  margin-top: 0.9em;
+  max-width: min(37cqw, 17em);
+  font-size: clamp(0.85rem, 2.6cqw, 1.3rem);
+  line-height: 1.4;
+  color: #25252b;
+}
+
+/* ChequeMate: the mockup has its own grey backdrop, so it fills the tile */
+.strip__mockup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 8% 50%;
+  transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Strava: --zoom is the image's width; smaller = more zoomed out. It sits in the bottom
+   right corner, and the tile's matching grey fills the space above it. */
+.strip__tile--strava .strip__mockup {
+  --zoom: min(129cqw, 148cqh);
+  inset: auto calc(var(--zoom) * -0.177) 0 auto;
+  width: var(--zoom);
+  max-width: none;
+  height: auto;
+  transform-origin: 60% 100%;
+}
+
+/* Hiking: --size is the image's height; smaller = more zoomed out. It sits in the bottom
+   right corner. The third phone is cut off in the image itself, so clip-path hides it. */
+.strip__tile--hiking .strip__mockup {
+  --size: min(78cqh, 78cqw);
+  inset: auto calc(var(--size) * -0.514) 0 auto;
+  width: auto;
+  max-width: none;
+  height: var(--size);
+  clip-path: inset(0 32% 0 0);
+  transform-origin: 40% 100%;
+}
+
+/* One-colour filter over the project images (blue, orange, green), on light paper, with grain and fine screen
+   lines. Hovering fades it away to show the colours. Touch screens can't hover, so there the
+   project nearest mid-screen shows its colours.
+   --ink: what black turns into. --words: the title and description colour.
+   --paper: the background, before the ink tints it. --lines: line strength.
+   --lift brightens each image's grey backdrop to exactly white, so it becomes clean paper. */
+.strip__tile {
+  --ink: #0b2fc4;
+  --words: var(--ink);
+  --paper: #f1f1f1;
+  --lines: 5%;
+  --lift: 1.14;
+  isolation: isolate;
+  transition: background-color 0.5s ease;
+}
+.strip__tile--chequemate { --lift: 1.27; }
+.strip__tile--strava { --ink: #e04a00; --words: #a83400; }   /* words are darker, so they're easy to read */
+.strip__tile--hiking { --ink: #0a6e2c; }
+:root:not([data-theme="dark"]) .strip__tile { --paper: #dedede; }   /* light mode: deeper, so the tiles stand out */
+.strip__tile .strip__text { z-index: 2; }                 /* words stay clean, above the grain */
+.strip__title, .strip__desc, .strip__award, .strip__read { color: var(--words); transition: color 0.5s ease; }
+.strip__read {                                            /* "6 min read", under the description */
+  display: block; margin-top: 0.8em;
+  font-size: clamp(0.85rem, 2.5cqw, 1.2rem); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.strip__award { display: flex; align-items: center; gap: .4em; margin-top: 1em; font-size: clamp(0.85rem, 2.6cqw, 1.3rem); font-weight: 600; }
+.strip__award span { font-size: 1.4em; line-height: 1; }
+.strip__tile .strip__mockup { transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease; }
+.strip__tile::before,
+.strip__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.strip__tile::before {                                    /* grain, screen lines and paper, all in grey */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.71' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .95 .95 0 0 -.95'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 260px,
+    repeating-linear-gradient(rgb(0 0 0 / var(--lines)) 0 1px, transparent 1px 3px),
+    var(--paper);
+  mix-blend-mode: multiply;
+}
+.strip__tile::after {                                     /* then the ink colours everything */
+  background: var(--ink);
+  mix-blend-mode: screen;
+}
+/* at rest: filter on */
+.strip__link:not(:hover, :focus-visible) .strip__tile { background-color: #fff; }
+.strip__link:not(:hover, :focus-visible) .strip__mockup { filter: grayscale(1) brightness(var(--lift)); }
+/* hovered or tabbed to: filter off */
+.strip__link:is(:hover, :focus-visible) .strip__tile::before,
+.strip__link:is(:hover, :focus-visible) .strip__tile::after { opacity: 0; }
+.strip__link:is(:hover, :focus-visible) :is(.strip__title, .strip__desc, .strip__award, .strip__read) { color: #1b1b1d; }
+@media (hover: none) {
+  .strip__link .strip__tile--chequemate.is-near { background-color: #c9c9c9 !important; }
+  .strip__link .strip__tile:is(.strip__tile--strava, .strip__tile--hiking).is-near { background-color: #e0e0e0 !important; }
+  .strip__link .strip__tile.is-near .strip__mockup { filter: none !important; }
+  .strip__tile.is-near::before,
+  .strip__tile.is-near::after { opacity: 0; }
+  .strip__tile.is-near :is(.strip__title, .strip__desc, .strip__award, .strip__read) { color: #1b1b1d; }
+}
+
+.strip__link:hover .strip__mockup,
+.strip__link:focus-visible .strip__mockup { scale: 1.03; }
+
+/* Tablets and phones: title first, then the projects */
+@media (max-width: 860px) {
+  .showcase { display: block; }
+  .showcase__side { position: static; height: auto; }
+  .showcase__side--left { gap: 2rem; padding: 1rem 0 2rem; }
+  .showcase__side--right { display: none; }
+  .showcase__title { font-size: clamp(2.6rem, 12.5vw, 6rem); }
+  .strip { gap: 1.75rem; }
+  .strip__tile { height: clamp(18rem, 52vh, 34rem); }
+  .strip__tile--strava .strip__mockup { --zoom: min(150cqw, 145cqh); }
+}
+
+/* ---------- Nav on the left, right after your name (all pages) ---------- */
+@media (min-width: 721px) {
+  .site-header.wrap { grid-template-columns: auto 1fr auto; column-gap: clamp(1rem, 2.5vw, 2.5rem); }
+  .site-header__name,
+  .site-nav ul,          /* on the list, so the links line up with your name */
+  .site-header__extra { font-size: var(--step--1); }
+  .site-nav ul { justify-content: flex-start; gap: 0.4rem clamp(0.9rem, 1.6vw, 1.75rem); }
+  /* floating pills: tighter, so they stay clear of the project strip */
+  .site-header.is-stuck.wrap { column-gap: 0.4rem; }
+  .site-header.is-stuck .site-nav ul { gap: 0.4rem; }
+  .site-header.is-stuck .site-header__name,
+  .site-header.is-stuck .site-nav a,
+  .site-header.is-stuck .site-header__extra { padding: 0.4rem clamp(0.6rem, 0.95vw, 1rem); }
+}
+
+/* ---------- Home page: nav links stacked mid-screen, under the description ---------- */
+.showcase__side--left {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;   /* keeps the links level with the index on the right */
+  row-gap: 1.25rem;
+}
+.showcase__facts { align-self: end; }
+.showcase__nav ul { list-style: none; margin: 0; padding: 0; }
+.showcase__nav li + li { margin-top: 0.3rem; }
+.showcase__nav a { font-size: var(--step-0); text-decoration: none; }
+/* the top links stay out of the way until you scroll past the projects */
+.site-nav { transition: opacity 0.25s ease, visibility 0.25s; }
+.site-header.is-nav-tucked .site-nav { opacity: 0; visibility: hidden; }
+.site-header.is-nav-tucked .site-nav a { pointer-events: none; }
+
+@media (max-width: 860px) {
+  .showcase__side--left { grid-template-rows: none; row-gap: 2rem; }
+}
+@media (max-width: 720px) {
+  /* floats under the name, so showing it never shifts the page */
+  .home .site-nav { position: absolute; top: 100%; left: 0; }
+}
+
+
+/* Space between the projects and whichever section follows */
+@media (max-width: 860px) { #work.showcase { padding-bottom: 2.5rem; } }
+@media (min-width: 861px) { #life { scroll-margin-top: 0; } }   /* About link lands cleanly on the section */
+
+/* ---------- About page ---------- */
+.about { --rail: 0px; }
+.about__intro { padding-top: clamp(1rem, 3vw, 2.5rem); }
+
+/* Smaller headings: the M version with normal spacing, so they don't look cramped */
+main h3:not(.background h3, .contact__grid h3, .life__subhead, .ds__label, .palette__title, .compete__title),
+main h4:not(.inspo h4, .people__name),
+main .cs-sub__title,
+main .cs-sub h3.decision__title,
+.toc__title {
+  font-family: var(--heading);
+  letter-spacing: -0.005em;
+}
+
+/* Heading 1: Mezzotint. It only comes in regular, so keep the weight at 400
+   (anything heavier makes the browser fake a bold). */
+h1, h1.showcase__title, h1.cs-hero__title, h1.hero__statement {
+  font-family: var(--title);
+  font-weight: 400;
+}
+/* Mezzotint is wide: these sizes keep "INTERACTION" clear of the project strip */
+h1.showcase__title { font-size: clamp(2rem, 4vw, 5.4rem); letter-spacing: -0.02em; }
+@media (max-width: 860px) {
+  h1.showcase__title { font-size: clamp(2rem, 11.4vw, 6rem); }
+}
+/* Case study titles: a step smaller, so "ChequeMate" stays inside its column */
+h1.cs-hero__title { font-size: clamp(2.2rem, 0.7rem + 3vw, 4.2rem); text-wrap: balance; letter-spacing: -0.02em; }
+
+/* ---------- Dark mode: keep every card readable ---------- */
+/* near-black cards: inside them "paper" is used for text, so it has to stay light */
+:root[data-theme="dark"] :is(.journey__card--pain, .results li, .quotes > *, .stats) { --paper: #ecede4; }
+/* tiles that stay white (they match the Figma exports) keep dark text */
+:root[data-theme="dark"] :is(.ds__tile, .swatch__label) {
+  --ink: #1b1b1d;
+  --ink-soft: #5e5e64;
+  color: var(--ink);
+}
+/* dark text and icons on blue and white */
+:root[data-theme="dark"] .findings li::before { color: var(--on-accent); }
+:root[data-theme="dark"] :is(.compare__tag--after, .compare__knob, .cs-video__toggle:hover) { color: var(--on-accent); }
+
+/* ---------- Project list on the right: bigger and easier to read ---------- */
+.showcase__index h2 { font-size: var(--step-0); margin-bottom: 1rem; }
+.showcase__index li + li { margin-top: 0.9rem; }
+.showcase__index li { line-height: 1.25; text-wrap: balance; }
+.showcase__index a,
+:root[data-theme="dark"] .showcase__index a {
+  font-size: clamp(1.1rem, 1.65vw, 2rem);
+  color: var(--ink);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0 3px;                /* a clean blue underline, clear of the letters */
+  background-position: 0 100%;
+  padding-bottom: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.showcase__index a:hover,
+.showcase__index a.is-current,
+:root[data-theme="dark"] .showcase__index a:is(:hover, .is-current) { background-size: 100% 3px; }
+
+/* small blue text: a lighter blue on the near-black cards, dark text on solid blue */
+.journey__card--pain h5 { color: #86aeff; }
+.chip[aria-pressed="true"] .chip__count { color: var(--on-accent); }
+
+/* ---------- Gallery page ---------- */
+.gallery-page .gallery { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.gallery-page .gallery__grid { grid-auto-rows: clamp(10rem, 21vw, 22rem); }
+.gallery-page .ph {                      /* empty spaces, until you add your images */
+  border: 1px dashed var(--rule);
+  background: var(--paper-raised);
+}
+
+/* Home page links in capitals, matching the top nav */
+.showcase__nav a { text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* Your name: no pill or outline when the nav floats. It keeps a plain page-coloured
+   backing so it stays readable when content scrolls underneath. */
+.site-header.is-stuck .site-header__name {
+  border-color: transparent;
+  border-radius: 0;
+  background-color: var(--paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding-left: 0;
+}
+@media (max-width: 720px) {              /* phones: it sits on top of images, so a little breathing room */
+  .site-header.is-stuck .site-header__name { padding-left: 0.6rem; padding-right: 0.6rem; border-radius: 6px; }
+}
+
+/* ---------- Your logo, top left on every page, in the accent blue ---------- */
+.site-header__name { position: relative; display: inline-flex; align-items: center; }
+.site-header__logo { display: block; flex: none; height: 1.75rem; width: auto; color: var(--accent); }
+.site-header__name span {              /* your name: hidden from view, still read out by screen readers */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 720px) {
+  .site-header__logo { height: 1.35rem; }
+}
+
+/* ---------- Nav links: the letters turn blue on hover, and on the page you're on ---------- */
+:root { --nav-blue: #1f5be0; }                            /* a little deeper in light mode, so it's readable */
+:root[data-theme="dark"] { --nav-blue: var(--accent); }
+.showcase__nav a { transition: color 0.2s ease; }
+.site-nav a:is(:hover, :focus-visible, [aria-current="page"]),
+.site-header__extra:is(:hover, :focus-visible),
+.showcase__nav a:is(:hover, :focus-visible) { color: var(--nav-blue); }
+
+/* ---------- Case study in a narrower column (all three project pages) ----------
+   Page links stay down the left side, like the home page. The heading runs over the top of
+   the tl;dr and the case study, which sit side by side.
+   --column is the width of the case study: smaller = narrower. */
+.cs-column {
+  --rail: 0px;
+  --column: 60rem;
+  --toc: 10.5rem;            /* width of the tl;dr column */
+  --section-gap: clamp(2.5rem, 6vw, 5rem);          /* same as the space above each section heading */
+}
+.cs-column .rail { display: none; }
+/* Space between sections (Discover, Define...), then between the smaller parts inside them */
+.cs-column .cs-section + .cs-section { padding-top: clamp(7.5rem, 16.5vw, 15rem); }
+.cs-column .cs-sub + .cs-sub { margin-top: clamp(3.75rem, 6vw, 5.5rem); padding-top: clamp(3.25rem, 5.5vw, 5rem); }
+.cs-column .cs-next { padding-top: clamp(7.5rem, 16.5vw, 15rem); }
+/* Space inside a section. --inner is the gap between text and the images or cards around it */
+.cs-column .cs-body { --inner: clamp(2.5rem, 4.5vw, 4rem); }
+.cs-column .cs-section { gap: var(--inner); }
+.cs-column .cs-lead { margin-bottom: calc(var(--inner) * 1.25); }
+.cs-column :is(.cs-sub__title, .cs-sub h3.decision__title) { margin-bottom: 1.75rem; }
+.cs-column .cs-sub > p + p { margin-top: 1.75rem; }
+.cs-column .cs-sub > :is(.screens, .cs-video, .highlights, .people, .findings, .compare, .ba, .proto__frame,
+  .ph, .cs-hmw, .hotspots, .hscroll, .compete, .journey, .ds) { margin-top: var(--inner); }
+.cs-column .cs-sub > .cs-video { margin-bottom: var(--inner); }
+.cs-column .xp { margin-block: calc(var(--inner) * 0.6); }
+.cs-column .stats { margin-block: var(--inner) 0; }
+.cs-column .compete__title { margin-top: var(--inner); }
+.cs-column .cs-sub > .compete__title + .compete { margin-top: 1.25rem; }
+.cs-column :is(.xp, .stats, .cs-hmw) ~ .cs-sub { margin-top: calc(var(--inner) * 1.5); }
+.cs-column .findings:not(.findings--pair) li + li { margin-top: clamp(2rem, 3.5vw, 3rem); }
+.cs-column :is(.highlights, .people, .xp, .results) { gap: clamp(1.25rem, 2vw, 1.75rem); }
+.cs-column .wrap { max-width: none; }
+.cs-column .site-header.wrap { width: auto; max-width: none; margin: 0 var(--gutter); }
+.cs-column .cs-hero { grid-template-columns: minmax(0, 1fr); }
+.cs-column .cs-hero:not(:has(.cs-hero__media:not([hidden]))) .cs-hero__text { border-right: 0; padding-right: 0; }
+@media (max-width: 960px) { .cs-column .cs-hero__text { padding-bottom: 2.25rem; } }
+.side-nav { display: none; }
+.cs-column h1.cs-hero__title { font-size: clamp(2.6rem, 1.6rem + 5vw, 7rem); line-height: 1; margin-bottom: 1.75rem; }
+.cs-column .cs-side { display: contents; }            /* the nav and tl;dr are placed separately */
+@media (max-width: 1100px) {
+  .cs-column .cs-layout { display: block; }
+}
+@media (min-width: 1101px) {
+  .cs-column .site-nav { display: none; }             /* the links are on the left instead */
+  .cs-column .site-header > :last-child { grid-column: 3; justify-self: end; }   /* light mode button stays in the corner */
+  .cs-column .cs-layout {
+    /* nav | tl;dr | case study | empty space */
+    grid-template-columns: minmax(7.5rem, 1fr) var(--toc) minmax(0, var(--column)) minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+  .cs-column .cs-head { grid-column: 2 / 4; grid-row: 1; }      /* runs over the top of both */
+  .cs-column .cs-body { grid-column: 3; grid-row: 2; }
+  /* nav: far left. tl;dr: right beside "The challenge", and both stay in view as you scroll */
+  .side-nav {
+    display: grid;
+    /* same height on the screen as the home page nav: centred, but never higher than the
+       space the home page's title and intro take up on short screens */
+    grid-template-rows: minmax(calc(6.65rem + 7.9vw), 1fr) auto 1fr;
+    row-gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    position: sticky;
+    top: 5.5rem;
+    height: calc(100vh - 5.5rem);
+    height: calc(100svh - 5.5rem);
+  }
+  .side-nav ul { grid-row: 2; }
+  .side-nav ul { list-style: none; margin: 0; padding: 0; }
+  .side-nav li + li { margin-top: 0.3rem; }
+  .side-nav a {
+    font-size: var(--step-0);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .side-nav a:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--nav-blue); }
+  .cs-column .toc {
+    grid-column: 2;
+    grid-row: 2;
+    top: 5.5rem;
+    max-height: calc(100vh - 6.5rem);
+    margin-top: var(--section-gap);                   /* level with the section heading */
+    padding-top: 0;
+  }
+}
+
+/* Smaller screens: jumping to a section leaves room for the contents strip as well as the nav */
+@media (max-width: 1100px) { .cs-body [id] { scroll-margin-top: 9rem; } }
+@media (max-width: 720px) { .cs-body [id] { scroll-margin-top: 10.75rem; } }
+
+/* ---------- Heading over the project's home page image (all three project pages) ----------
+   Fills the whole screen and stays still, while the rest of the page scrolls up over it.
+   Uses the home page tile and its colour filter, which stays on.
+   --words is the colour of the heading, description and button. */
+.cs-column--strava { --words: #a83400; }
+.cs-column--hiking { --words: #0a6e2c; }
+.cs-column--chequemate { --words: #0b2fc4; }
+.cs-column .cs-hero--tile {
+  display: block;
+  height: var(--hero-h);                            /* leaves one screen's worth of room */
+  border-bottom: 0;
+}
+.cs-hero--tile .cs-hero__bg { position: absolute; inset: 0; z-index: -1; width: auto; height: auto; background-color: #fff; }
+.cs-hero--tile .strip__mockup { filter: grayscale(1) brightness(var(--lift)); }
+.cs-column .cs-hero--tile .cs-hero__text { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter); }
+.cs-column .cs-hero--tile h1.cs-hero__title { max-width: 6.5em; }
+.cs-hero--tile :is(h1.cs-hero__title, .cs-hero__summary, .cs-hero__summary .todo) { color: var(--words); }
+.cs-hero--tile .cs-hero__summary .todo { background: none; }
+.cs-hero__award { margin-top: 1.25rem; font-size: var(--step-1); font-weight: 600; color: var(--words); display: flex; align-items: center; gap: .5rem; }
+.cs-hero__award span { font-size: 1.5em; line-height: 1; }
+.cs-hero--tile .pill { background: transparent; color: var(--words); border-color: var(--words); }
+.cs-hero--tile .pill:is(:hover, :focus-visible) { background: var(--words); color: #fff; }
+/* the fixed picture and heading */
+.cs-column { --head-h: 5.5rem; --hero-h: calc(100svh - var(--head-h)); }     /* --head-h: height of the top bar */
+@media (max-width: 720px) { .cs-column { --head-h: 5.9rem; } }
+.cs-hero__stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; isolation: isolate; padding-top: var(--head-h); }
+/* the page that slides over it: a solid background, with everything else on top */
+.cs-column .cs-layout { position: relative; }
+.cs-column .cs-layout::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: var(--hero-h) calc(var(--gutter) * -1) 0;
+  background: var(--paper);
+}
+.cs-column :is(.cs-facts, .cs-body) { position: relative; z-index: 2; }
+.cs-column .site-footer { position: relative; z-index: 2; }
+/* top bar and page links while they're over the picture (script.js adds is-on-tile) */
+.cs-column .site-header.is-on-tile :is(.site-nav a, .site-header__extra, button) { color: #1b1b1d; border-color: rgb(27 27 29 / 0.35); }
+.cs-column .site-header.is-on-tile :is(.site-nav a, .site-header__extra) { border-color: transparent; }
+.cs-column .site-header.is-on-tile :is(.site-nav a:is(:hover, :focus-visible, [aria-current="page"]), .site-header__extra:is(:hover, :focus-visible)) { color: var(--words); }
+.cs-column .site-header.is-on-tile :is(.site-header__name, .site-nav a, .site-header__extra, button) { background: none; backdrop-filter: none; }
+.cs-column .site-header.is-on-tile { background: none; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.cs-column .site-header.is-on-tile::before { background: none; }
+.cs-column .site-header.is-on-tile .theme-switch { background: none; border-color: transparent; box-shadow: none; }
+.cs-column .site-header.is-on-tile .theme-switch button { background: none; color: #1b1b1d; border: 1px solid rgb(27 27 29 / 0.35); }
+/* ChequeMate: laptops on the right, clear of the heading */
+.cs-hero--tile .strip__tile--chequemate .strip__mockup {
+  inset: auto 0 auto auto;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(66cqw, 165cqh);
+  height: auto;
+}
+@media (min-width: 1101px) {
+  /* the image spans the screen, while the words and facts stay lined up with the tl;dr below */
+  .cs-column .cs-head { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+  .cs-column .cs-hero--tile { grid-column: 1 / -1; }
+  .cs-column .cs-hero__stage {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 1fr) var(--toc) minmax(0, var(--column)) minmax(0, 1fr);   /* same as .cs-layout */
+    column-gap: 1.5rem;
+    align-content: start;
+    padding-inline: var(--gutter);
+  }
+  .cs-column .cs-hero--tile .cs-hero__text { grid-column: 2 / 4; padding-inline: 0; }
+  .side-nav { z-index: 3; }
+  .cs-column .toc { z-index: 2; }
+  .cs-column .cs-facts { grid-column: 2 / 4; }
+  /* page links: dark while they're over the image (script.js adds is-on-tile) */
+  .side-nav a.is-on-tile { color: #1b1b1d; }
+  .side-nav a.is-on-tile:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--words); }
+}
+/* smaller screens: keep the words clear of the image */
+@media (max-width: 960px) { .cs-hero--tile .cs-hero__summary { max-width: 21ch; } }
+@media (max-width: 700px) {
+  .cs-hero--tile .cs-hero__summary { max-width: none; }
+  .cs-hero--tile .strip__tile--strava .strip__mockup { --zoom: min(150cqw, (100cqh - 26rem) * 1.85); }
+  .cs-hero--tile .strip__tile--hiking .strip__mockup { --size: min(95cqw, 100cqh - 26rem); }
+  .cs-hero--tile .strip__tile--chequemate .strip__mockup { top: auto; bottom: 0; translate: none; right: -22cqw; max-width: none; width: min(150cqw, 72cqh); }
+}
+@media (min-width: 961px) and (max-width: 1360px) {
+  .cs-column--chequemate .cs-hero__summary { max-width: 22ch; }
+  .cs-hero--tile .strip__tile--chequemate .strip__mockup { right: -11cqw; }
+}
+/* no box behind the logo as it passes over the heading image */
+@media (min-width: 1101px) {
+  .cs-column .site-header.is-stuck .site-header__name { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; }
+}
+/* Project page headings: same font as Heading 2 (Sets Grotesk) instead of Mezzotint */
+.cs-column h1.cs-hero__title {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+/* "Back to all work" sits above the heading */
+.cs-hero--tile .cs-hero__text > .pill { margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem); }
+.cs-hero--tile .cs-hero__summary { margin-bottom: 0; }
+@media (min-width: 1361px) { .cs-hero--tile .strip__tile--chequemate .strip__mockup { right: -6cqw; } }   /* room for the heading */
+/* full-screen picture: keep the phones to the right of the words on wide screens */
+@media (min-width: 701px) {
+  .cs-hero--tile .strip__tile--strava .strip__mockup { --zoom: min(148cqh, 84cqw); }
+  .cs-hero--tile .strip__tile--hiking .strip__mockup { --size: min(78cqh, 44cqw); }
+}
+@media (min-width: 701px) and (max-width: 1100px) and (orientation: portrait) {   /* tablets: bigger, below the words */
+  .cs-hero--tile .strip__tile--strava .strip__mockup { --zoom: min(129cqw, 105cqh); }
+  .cs-hero--tile .strip__tile--hiking .strip__mockup { --size: min(72cqw, 56cqh); }
+  .cs-hero--tile .strip__tile--chequemate .strip__mockup { top: auto; bottom: 2%; translate: none; right: -7cqw; max-width: none; width: min(105cqw, 82cqh); }
+}
+/* words halfway down the screen (on phones and upright tablets they stay above the picture) */
+@media (min-width: 1101px), (min-width: 701px) and (orientation: landscape) {
+  .cs-column .cs-hero__stage { display: grid; align-content: center; height: 100vh; height: 100svh; padding-block: var(--head-h); }
+  .cs-column .cs-hero--tile .cs-hero__text { padding-block: 0; }
+}
+.cs-hero--tile .cs-hero__text > .pill { text-transform: uppercase; letter-spacing: 0.04em; }
+/* logo: black while it's over the picture, blue everywhere else */
+.site-header__logo { transition: color 0.2s ease; }
+.cs-column .site-header.is-on-tile .site-header__logo { color: #111; }
+/* Role, timeline, tool and methods: no lines, just even columns */
+.cs-column .cs-facts { border: 0; column-gap: 1.5rem; padding-top: clamp(2.5rem, 5vw, 4.5rem); }
+.cs-column .cs-facts div { border: 0; padding-left: 0; padding-right: 0; }
+.cs-column .cs-facts dt { font-weight: 700; color: var(--ink); }
+.cs-column .cs-facts dd { font-weight: 400; }
+/* Phones (upright or sideways): no tl;dr strip. Tablets and computers keep it. */
+@media (max-width: 720px), (max-width: 1100px) and (max-height: 500px) {
+  .cs-column .toc { display: none; }
+  .cs-column .cs-body [id] { scroll-margin-top: 7rem; }
+}
+/* Phones turned sideways: a smaller heading, so everything fits below the top bar */
+@media (max-width: 1100px) and (max-height: 500px) and (orientation: landscape) {
+  .cs-column .cs-hero__stage { align-content: start; padding-bottom: 0; }
+  .cs-column h1.cs-hero__title { font-size: 2.6rem; margin-bottom: 1rem; }
+  .cs-hero--tile .cs-hero__text > .pill { margin-bottom: 1rem; padding-block: 0.4rem; }
+  .cs-hero--tile .cs-hero__summary { max-width: 26ch; font-size: var(--step-0); }
+}
+@media (max-width: 700px) and (max-height: 500px) and (orientation: landscape) {
+  .cs-hero--tile .strip__tile--strava .strip__mockup { --zoom: min(148cqh, 84cqw); }
+  .cs-hero--tile .strip__tile--hiking .strip__mockup { --size: min(78cqh, 44cqw); }
+  .cs-hero--tile .strip__tile--chequemate .strip__mockup { right: -12cqw; bottom: 4%; width: 66cqw; }
+}
+/* small label above a section heading ("The challenge") */
+.cs-kicker {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--label);
+  font-size: var(--step--1);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cs-quote { color: var(--nav-blue); font-weight: 700; }     /* the quote heading, bold and in the accent blue */
+/* Small headings (Problem, The User Experience...): body text size, bold, closer to their paragraph */
+.cs-column .cs-sub :is(h3.cs-sub__title, h3.decision__title) {
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.cs-quote__soft { color: #4a82f4; }      /* first part of the quote: a lighter blue */
+:root[data-theme="dark"] .cs-quote__soft { color: #a3c4ff; }
+.cs-section h2:has(.cs-quote) { text-wrap: balance; line-height: 1.2; }     /* long quotes break into even lines */
+/* Participants: words on the left, the four cards in a 2x2 grid on the right */
+.cs-column .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 861px) {
+  .cs-column .cs-sub:has(> .people) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  }
+  .cs-column .cs-sub:has(> .people) > :is(h3, p) { grid-column: 1; }
+  .cs-column .cs-sub:has(> .people) > p { margin-bottom: 0; }
+  .cs-column .cs-sub > .people { grid-column: 2; grid-row: 1 / 4; align-self: start; margin-top: 0.3rem; }
+}
+@media (min-width: 1101px) and (max-width: 1320px) {   /* small laptops: more room inside the cards */
+  .cs-column .cs-sub:has(> .people) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 1.75rem; }
+  .cs-column .people { gap: 0.8rem; }
+  .cs-column .people li { padding: 0.9rem 1rem; }
+}
+.cs-hero--tile .cs-hero__text > .pill svg { rotate: -135deg; }     /* same arrow as "Read case study", pointing back */
+
+/* Top bar is see-through from the start, not only once you scroll,
+   so no dark band covers the top of the page on load */
+.site-header.wrap { background: transparent; pointer-events: none; }
+.site-header.wrap :is(a, button) { pointer-events: auto; }
+/* Home page, wide screens: the pictures run right up to the top edge on load,
+   instead of being cut off below the top bar until you scroll */
+@media (min-width: 861px) { .home .strip-window { overflow-y: visible; } }
+
+/* ---------- Home page opening animation (script.js, "Opening animation") ----------
+   "Nurse" types out in the middle. Scrolling slides it left, draws an arrow and types
+   "Interaction Designer"; the tagline fades in; more scrolling carries the heading to
+   its usual place in the top left while the rest of the page fades in. */
+.intro, .intro body { overflow: hidden; }
+.intro .showcase__title { width: fit-content; }
+.intro .showcase__title .ch { position: relative; visibility: hidden; }
+.intro .showcase__title .ch.on { visibility: visible; }
+.intro .showcase__intro { opacity: 0; }
+.intro-nurse,
+.intro-arrow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.intro-nurse { white-space: nowrap; }
+.intro-nurse .ch { position: relative; visibility: hidden; }
+.intro-nurse .ch.on { visibility: visible; }
+.intro-arrow { color: var(--nav-blue); overflow: visible; }
+.intro-arrow path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+/* the blinking cursor sits just after the last letter typed */
+:is(.intro-nurse, .intro .showcase__title) .ch.is-cursor::after {
+  content: "";
+  position: absolute;             /* takes up no room, so the letters never shift or wrap */
+  left: 100%;
+  top: 0.47em;
+  height: 0.74em;
+  width: 0.06em;
+  margin-left: 0.07em;
+  background: var(--nav-blue);
+  visibility: visible;
+  animation: intro-caret 1s steps(1) infinite;
+}
+@keyframes intro-caret { 50% { opacity: 0; } }
+.intro :is(.site-header, .grid-lines, .showcase__nav, .showcase__facts, .strip-window, .showcase__side--right) {
+  opacity: var(--rest, 0);
+  pointer-events: none;
+}
+.intro .strip-window { translate: 0 calc((1 - var(--rest, 0)) * 3rem); }
+.intro-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 20;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  translate: -50% 0;
+  font-family: var(--label);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.intro-hint::after {               /* a short line that keeps dropping down */
+  content: "";
+  width: 1px;
+  height: 2.5rem;
+  background: currentColor;
+  transform-origin: top;
+  animation: intro-hint 1.8s ease-in-out infinite;
+}
+@keyframes intro-hint {
+  0% { scale: 1 0; }
+  50% { scale: 1 1; transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { scale: 1 0; transform-origin: bottom; }
+}
+@media (max-height: 500px) { .intro-hint { bottom: 0.75rem; } .intro-hint::after { height: 1.25rem; } }
+
+/* Home heading: hovering fades the letters into a blue to light grey gradient
+   (dark blue bottom left, pale warm grey top right). A copy of the words in the
+   gradient sits on top and fades in, so the change is smooth. */
+.home .showcase__title { position: relative; }
+.home .showcase__title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(35deg, #3a64b3 0%, #4f7fd0 30%, #a9bfe0 62%, #e4e1dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+:root:not([data-theme="dark"]) .home .showcase__title::after {
+  background-image: linear-gradient(35deg, #1c2a3d 0%, #2e5299 35%, #5f86c7 68%, #9fb3d3 100%);
+}
+:root:not(.intro) .home .showcase__title:hover::after { opacity: 1; }
+/* The gradient drifts slowly while you hover */
+.home .showcase__title::after {
+  background-size: 220% 220%;
+  background-position: 0% 100%;
+  animation: paint-drift 7s ease-in-out infinite alternate paused;
+}
+.home .showcase__title:hover::after { animation-play-state: running; }
+@keyframes paint-drift {
+  from { background-position: 0% 100%; }
+  to   { background-position: 100% 0%; }
+}
+/* Paintbrush: script.js paints the gradient only where the cursor has been */
+.home .showcase__title.is-brush::after {
+  opacity: 1;
+  -webkit-mask-image: var(--paint, linear-gradient(transparent, transparent));
+  mask-image: var(--paint, linear-gradient(transparent, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .showcase__title::after { animation: none; }
+}
+/* Paint is the logo's blue */
+.home .showcase__title::after,
+:root:not([data-theme="dark"]) .home .showcase__title::after { background-image: none; background-color: var(--accent); }
+/* Home page heading, a size smaller (the about page keeps its own size) */
+.home h1.showcase__title { font-size: clamp(1.75rem, 3.2vw, 4.3rem); }
+@media (max-width: 860px) { .home h1.showcase__title { font-size: clamp(1.75rem, 9vw, 4.8rem); } }
+/* "Designer" always sits on its own line under "Interaction" */
+.home h1.showcase__title { width: min-content; }
+/* "Solution 1, 2, 3" labels above each solution card */
+.highlights p.highlights__label {
+  margin: 0 0 0.35rem;
+  font-family: var(--label);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+/* Numbered solutions: the blue label replaces the short blue line */
+.highlights li:has(.highlights__label)::before { display: none; }
+.highlights p.highlights__label { color: var(--accent); font-weight: 700; }
+/* The experience participants liked most: light blue title, with the note beside it */
+.xp h3.xp__title:has(.xp__pick) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6em; }
+.xp__pick { color: #4a82f4; }
+:root[data-theme="dark"] .xp__pick { color: #a3c4ff; }
+.xp__note { font-family: var(--sans); font-size: var(--step-0); letter-spacing: 0; color: var(--ink-soft); }
+.xp h3.xp__title:has(.xp__pick) { flex-wrap: nowrap; align-items: center; }
+.xp__note { font-size: var(--step--1); line-height: 1.15; margin-block: -0.2em; }  /* two short lines that fit within the title height */
+/* ...and its box is blue too, like the solution cards */
+.xp__card:has(.xp__pick) { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+/* Feedback stat cards: same space under their heading as the other card groups */
+.cs-column .cs-sub > .results { margin-top: var(--inner); }
+/* Box titles can also be a level down (h4), e.g. the hiking page's two scenarios */
+.xp h4.xp__title {
+  font-size: var(--step-0);   /* same size as the Solution box headings */
+  line-height: 1.3;
+  font-weight: 400;
+  margin: 0 0 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--accent);
+}
+/* "Scenario 1, 2" labels above box titles: blue and bold, like the numbered solutions */
+.xp__card p.xp__label {
+  margin: 0 0 0.5rem;
+  font-family: var(--label);
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+/* The hotspot pop-ups sit above the next part of the page, so its divider line
+   never runs through them */
+.cs-sub:has(.hotspots) { position: relative; z-index: 4; }
+/* The + in "Hover over each + …" is drawn with two bars, so it sits dead centre in its circle */
+.hotspots__plus { position: relative; color: transparent; vertical-align: -0.38em; }
+.hotspots__plus::before,
+.hotspots__plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.62em;
+  height: 0.12em;
+  border-radius: 1px;
+  background: var(--on-accent);
+  translate: -50% -50%;
+}
+.hotspots__plus::after { rotate: 90deg; }
+/* A "How might we" box that opens its section needs no extra space above it */
+.cs-column .cs-sub > .cs-hmw:first-child { margin-top: 0; }
+
+/* Competitive analysis: more breathing room */
+.rival { gap: clamp(2rem, 4vw, 3.5rem); }
+.rival__tag { margin-bottom: 0.5rem; }
+.rival__name { margin-bottom: 0.9rem; }
+.rival__note { margin-bottom: 1.75rem; }
+.rival__sum { margin-bottom: 1rem; }
+.rival__chart th,
+.rival__chart td { padding-block: 0.75rem; }
+.cs-column .cs-sub > .hscroll__hint { margin-top: 1.25rem; }
+.cs-column .cs-sub > :is(.hscroll, .hscroll__hint) ~ .cs-hmw { margin-top: var(--inner); }
+/* "How might we" written like the challenge quote on the fitness page: bold blue text,
+   the opening words a lighter blue, no box */
+.cs-hmw.cs-hmw--quote {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+/* Takeaway box (hiking competitive analysis): same box and heading as the Experience boxes */
+.cs-column .cs-sub > .takeaway { margin-top: var(--inner); }
+.takeaway h4.xp__title {
+  font-size: var(--step-1);
+  font-weight: 400;
+  margin: 0 0 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--accent);
+}
+/* Takeaway: a small heading like "SOLUTION" or "USER FLOW", then a normal paragraph */
+.cs-column .cs-sub h4.takeaway__title {
+  margin: var(--inner) 0 1rem;
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ---------- User journey map, calmer: same information, fewer boxes ----------
+   The pinned chart is more compact, the current stage gets a soft highlight instead of
+   a box, and each stage reads as plain columns with small headings. */
+.journey__curve { height: 6rem; }
+.journey__axis { font-size: 0.72rem; opacity: 0.55; }
+.journey__tabs { gap: 0.25rem; padding: 0.35rem 0.6rem 0.6rem; }
+.journey__tab { gap: 0.1rem; padding: 0.6rem 0.4rem; border: 0; border-radius: 14px; }
+.journey__tab:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.journey__tab[aria-current="step"] { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.journey__emoji { font-size: 1.5rem; }
+.journey__feel { font-size: var(--step--1); }
+.journey__stage { font-size: 0.82rem; }
+.journey .journey__panel { scroll-margin-top: 21rem; }
+
+.journey__panel { padding-top: clamp(2.25rem, 4vw, 3rem); }
+.journey__panel + .journey__panel { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.journey__step {
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.journey__quote { margin-bottom: 2rem; font-size: clamp(1.2rem, 1.6vw, 1.45rem); }
+
+/* stage details: plain columns under a thin line, no boxes */
+.journey__cards { column-gap: clamp(1.5rem, 4vw, 3rem); row-gap: 1.5rem; }
+.journey__card,
+.journey__card--pain,
+.journey__card--req {
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+}
+.journey__card--req { border-top-color: var(--accent); }
+.journey__card h5 {
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.journey__card--pain h5,
+.journey__card--req h5 { color: var(--accent); }
+.journey__card p,
+.journey__card ul { color: var(--ink); }
+.journey__more[open] > .journey__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.5rem; }
+
+/* "See full stage": a quiet text link instead of a pill */
+.journey__more { margin-top: 1.5rem; }
+.journey__more > summary {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.journey__more > summary:hover { border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; }
+.journey__more-hint { font-weight: 400; }
+@media (max-width: 720px) {
+  .journey__more[open] > .journey__cards { grid-template-columns: 1fr; }
+  .journey__curve { height: 3.5rem; }
+}
+
+/* ---------- Hiking: user journey map (from the Figma "user journey map" frame) ----------
+   On wide screens every piece sits where it does in Figma: --x/--y/--w are the
+   Figma numbers, and this box crops the frame to x 440–1470, y 110–1020.
+   Everything scales with the box width (cqw), so the layout never shifts.
+   On narrower screens the stages stack in a simple list. */
+.ujm { --x0: 440; --y0: 110; --cw: 1030; --ch: 910;
+  position: relative; container-type: inline-size; margin-top: var(--inner, 2.5rem); color: var(--ink); }
+.ujm__art { display: block; }
+:root[data-theme="dark"] .ujm__art { filter: invert(0.92); }
+.ujm__mask { background: var(--paper); }
+.ujm ol.ujm__stops { list-style: none; margin: 0; padding: 0; }
+.ujm li.ujm__stop { margin: 0; padding: 0; }
+.ujm li.ujm__stop::before { content: none; }
+.ujm__num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff; font: 700 14px/1 var(--sans); }
+.ujm__text { font-family: var(--sans); font-size: 14px; line-height: 1.22; }
+.ujm__text p { margin: 0.2em 0 0; }
+.ujm blockquote.ujm__quote { margin: 0; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; }
+.ujm blockquote.ujm__quote::before { content: none; }
+.ujm__pain b { font-weight: 700; text-transform: uppercase; }
+.ujm__pain p { margin: 0; }
+.ujm__text ul { margin: 0; padding-left: 1.5em; list-style: disc; }
+.ujm__text ul li { margin: 0; padding: 0; }
+.ujm__text ul li::before { content: none; }
+.ujm__axis { margin: 0; font: 700 14px/1 var(--sans); }
+.ujm__icon { position: relative; display: block; width: 55px; height: 59px; }
+.ujm__icon > .ujm__art { width: 100%; height: 100%; }
+.ujm__icon--sign, .ujm__icon--help { overflow: clip; }
+.ujm__icon--help .ujm__mask, .ujm__part, .ujm__fill { position: absolute; }
+.ujm__fill > .ujm__art { width: 100%; height: 100%; max-width: none; }
+/* the drawings have white fills that hide the trail behind them: tint those to the page colour */
+.ujm__icon { background: var(--paper); }
+.ujm__icon .ujm__art { mix-blend-mode: multiply; }
+:root[data-theme="dark"] .ujm__icon .ujm__art { mix-blend-mode: lighten; }
+.ujm__q { position: absolute; inset: 40.68% 34.55% 42.37% 49.09%; font: 700 14px/1 var(--sans); }
+.ujm__trail { display: none; }
+/* the trail drawing is used as a stencil so it can be painted in the site blue */
+.ujm__trail { background: var(--accent); -webkit-mask: url("images/hiking-project/journey/trail.svg") center / 100% 100% no-repeat; mask: url("images/hiking-project/journey/trail.svg") center / 100% 100% no-repeat; }
+
+@media (min-width: 861px) {
+  .ujm { aspect-ratio: 1030 / 910; }
+  .ujm :is(.ujm__trail, .ujm__mask, .ujm__num, .ujm__text, .ujm__icon) { position: absolute;
+    left: calc((var(--x) - var(--x0)) / var(--cw) * 100%); top: calc((var(--y) - var(--y0)) / var(--ch) * 100%); }
+  .ujm .ujm__icon .ujm__mask { width: auto; height: auto; }
+  .ujm :is(.ujm__trail, .ujm__mask, .ujm__icon) { width: calc(var(--w) / var(--cw) * 100%); height: calc(var(--h) / var(--ch) * 100%); }
+  .ujm__text { width: calc(var(--w) / var(--cw) * 100%); }
+  .ujm__trail { display: block; }
+  /* scale type and circles with the map (14px at the Figma size) */
+  .ujm__text, .ujm__axis, .ujm__num, .ujm__q { font-size: calc(14 / 1030 * 100cqw); }
+  .ujm__num { width: calc(30 / 1030 * 100cqw); height: calc(30 / 1030 * 100cqw); }
+  .ujm__axis { position: absolute; left: 0; }
+  .ujm__axis--pos { top: 0; }
+  .ujm__axis--neg { bottom: 0; }
+}
+@media (max-width: 860px) {
+  .ujm__axis { display: none; }
+  .ujm ol.ujm__stops { display: grid; gap: 2rem; border-left: 1.5px dashed var(--accent); margin-left: 15px; padding-left: 1.5rem; }
+  .ujm li.ujm__stop { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: start; }
+  .ujm__num { position: absolute; left: calc(-1.5rem - 15px - 0.75px); top: 0; }
+  .ujm__text { grid-column: 1; font-size: 1rem; }
+  .ujm__text.ujm__pain { margin-top: 0.75rem; }
+  .ujm__icon { grid-column: 2; grid-row: 1; }
+}
+
+/* "See each stage in detail" under the map */
+.ujm__more { margin-top: 2rem; }
+.ujm__more summary { cursor: pointer; display: inline; list-style: none; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.ujm__more summary::-webkit-details-marker { display: none; }
+.ujm__more summary::before, .ujm__more summary::after { content: none; }
+.ujm__more[open] summary { text-decoration: none; }
+.ujm__more ol.ujm__more-list { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
+.ujm__more-list li { margin: 0; padding: 0; }
+.ujm__more-list li::before { content: none; }
+.ujm__more-list h5 { margin: 0; font-size: var(--step-0); font-weight: 700; }
+.ujm__more-list h5 span { color: var(--ink-soft); font-weight: 400; }
+.ujm__more-list dt { margin-top: 0.75rem; font-family: var(--label); font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.ujm__more-list dd { margin: 0.2rem 0 0; }
+.ujm__more-list dd ul { margin: 0; padding-left: 1.1rem; }
+
+/* Hiking scenarios: no box border, no blue line under the heading */
+.cs-column--hiking .xp__card { border: 0; }
+.cs-column--hiking .xp h4.xp__title { border-bottom: 0; padding-bottom: 0; margin-bottom: 0.6rem; }
+
+/* Paper prototypes: the hint sits under the description, above the sketches */
+.hotspots__hint--notes { margin: 1rem 0 1.5rem; }
+@media (hover: none) { .hotspots__hint--notes::after { content: "Tap each + to read the notes"; } }
+
+/* Paper prototypes, top row: two tall screens like the bottom row, same height */
+.sketches__row--top { justify-content: space-around; }
+.sketches__row--top .sketch--phone-frame { flex: 0 1 14.4rem; }
+.sketches__row--top .sketch--map-zoom { flex: 0 1 15rem; }
+
+/* No borders around buttons and pills (site-wide). Buttons get a soft tint
+   instead, so they still read as buttons without an outline. */
+.pill, .pill--quiet { border-color: transparent; background: color-mix(in srgb, var(--ink) 8%, var(--paper)); }
+.site-header.is-stuck .site-header__name,
+.site-header.is-stuck .site-nav a,
+.site-header.is-stuck .site-header__extra { border-color: transparent; }
+.theme-switch { border-color: transparent; }
+.cs-column .site-header.is-on-tile :is(.site-nav a, .site-header__extra, button) { border-color: transparent; }
+.cs-column .site-header.is-on-tile .theme-switch button { border: 0; }
+.cs-hero--tile .pill { border-color: transparent; background: color-mix(in srgb, var(--words) 10%, transparent); }
+/* Yes / Partly / No chips, style guide tiles, prototype frame, hover notes */
+.rate { border-color: transparent; }
+.rate--no { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.ds__tile, .proto__frame, .hot__pop { border-color: transparent; }
+
+/* ---------- Case study contents (tl;dr) as a progress line ----------
+   Main headings only. A grey line with a dot for each section; the line and
+   dots turn blue as you scroll down the page (script.js sets --line-top,
+   --line-h and --fill). On tablets the horizontal strip stays as it was. */
+@media (min-width: 1101px) {
+  .toc__subwrap { display: none; }
+  .toc__list { position: relative; gap: 0.35rem; }
+  .toc__list::before, .toc__list::after {
+    content: ""; position: absolute; left: 4.25px; width: 1.5px; top: var(--line-top, 0);
+  }
+  .toc__list::before { height: var(--line-h, 0); background: var(--rule); }
+  .toc__list::after { height: var(--fill, 0); background: var(--accent); }
+  .toc__list > li > a,
+  .toc__list > li > a[aria-current="location"] {
+    position: relative; margin-left: 0; padding: 0.35rem 0 0.35rem 1.5rem;
+    border-radius: 0; background: none; color: var(--ink-soft);
+  }
+  .toc__list > li > a::before {
+    content: ""; position: absolute; left: 0; top: 50%; z-index: 1;
+    width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+    background: var(--rule); transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .toc__list > li.is-reached > a { color: var(--ink); }
+  .toc__list > li.is-reached > a::before { background: var(--accent); }
+  .toc__list > li > a[aria-current="location"] { color: var(--accent); font-weight: 700; }
+  .toc__list > li > a[aria-current="location"]::before { transform: scale(1.3); }
+  .toc__list > li > a:hover { color: var(--ink); }
+}
+
+/* + hover buttons: no ring around them */
+.hot__btn { border: 0; }
+.hot.is-open .hot__btn { background: var(--accent); }   /* stays blue (as an ×) while its note is open */
+
+/* Fitness app page: no borders around boxes */
+.cs-column--strava :is(.people li, .xp__card, .compare, .compare__tag) { border-color: transparent; }
+
+/* Fitness app page: Experience 1 and 2 boxes styled like the Solution boxes
+   (pale blue card, blue bold label, smaller text, no divider line) */
+.cs-column--strava .xp { gap: 1rem; }
+.cs-column--strava .xp__card { padding: 1.4rem 1.4rem 1.5rem; border-radius: 24px; background: var(--accent-soft); }
+.cs-column--strava .xp h3.xp__title {
+  margin: 0 0 0.6rem; padding-bottom: 0; border-bottom: 0;
+  font-family: var(--label); font-size: var(--step--1); font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.cs-column--strava .xp .xp__pick { color: var(--accent); }
+.cs-column--strava .xp .xp__note { margin: 0; font-family: var(--sans); font-weight: 400; letter-spacing: 0; text-transform: none; line-height: inherit; }
+.cs-column--strava .xp__card p { font-size: var(--step--1); line-height: 1.55; }
+
+/* Hover labels that follow the pointer ("Go to project", "Go to LinkedIn"…): no border */
+.cursor-label { border-color: transparent; }
+
+/* Home page menu (Work, Gallery, About, Resume): more room between the links */
+.showcase__nav li + li { margin-top: 0.85rem; }
+
+/* Side menu (Work, Gallery, About, Resume) on the home page and the project
+   pages: smaller links with more room between them */
+.showcase__nav a, .side-nav a { font-size: var(--step--1); }
+.showcase__nav li + li, .side-nav li + li { margin-top: 0.85rem; }
+.showcase__nav li, .side-nav li { font-size: var(--step--1); line-height: 1.4; }
+
+/* Wide (landscape) walkthrough video, e.g. ChequeMate's screen recording */
+.cs-video--wide .cs-video__stage { padding: clamp(0.75rem, 2vw, 1.25rem); }
+.cs-video--wide .cs-video__player { width: 100%; height: auto; max-width: none; aspect-ratio: 4096 / 2200; border-radius: 12px; }
+@media (max-width: 720px) { .cs-video--wide .cs-video__player { max-width: none; } }
+/* "Try ChequeMate" link under the video */
+.cs-try { margin: 0 0 var(--inner, 2rem); }
+.cs-column .cs-sub > .cs-video--wide { margin-bottom: 1.25rem; }
+/* "Try ChequeMate" sits above the video */
+.cs-try { margin: 1.5rem 0 0; }
+.cs-column .cs-sub > .cs-try + .cs-video--inline { margin-top: 1.25rem; }
+
+/* An intro sentence set at body text size (same font, size and weight as body text) */
+.cs-lead.cs-lead--body { font-size: var(--step-0); font-weight: 400; line-height: 1.55; max-width: none; }
+
+/* Smaller headings inside a subsection (e.g. "Learn While Doing" under "Who we designed for") */
+.cs-sub h4.cs-sub__subtitle { margin: var(--inner, 2rem) 0 0.5rem; font-size: var(--step-0); font-weight: 700; line-height: 1.3; }
+.cs-sub h3 + h4.cs-sub__subtitle { margin-top: 0; }
+
+/* Project pages: no grey lines between subsections; only the blue line under each section heading */
+.cs-column .cs-sub { border-top: 0; }
+.cs-column .cs-sub + .cs-sub { padding-top: 0; }
+
+/* Body text: 16px (was 16.8–19.2px, growing with the screen) */
+body { font-size: 1rem; }
+.cs-lead.cs-lead--body { font-size: 1rem; }
+
+/* Wide screen-recording videos (ChequeMate): no black frame behind them */
+.cs-video--wide .cs-video__stage { padding: 0; background: none; border-radius: 0; }
+.cs-video--wide .cs-video__player { background: none; }
+.cs-video--wide .cs-video__player { aspect-ratio: 1920 / 992; border-radius: 10px; }
+
+/* ChequeMate Deliver: three event photos in a row */
+.cs-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 0}
+.cs-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+@media (max-width:640px){.cs-photos{grid-template-columns:1fr}}
+
+/* ---------- Side nav links (home page and case studies): on hover, the word slides
+   right and a small circle appears where it used to start ---------- */
+.showcase__nav a,
+.side-nav a {
+  position: relative;
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.showcase__nav a::before,
+.side-nav a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.95em;
+  width: 0.45em;
+  height: 0.45em;
+  margin-top: -0.225em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  scale: 0;
+  transition: opacity 0.2s ease, scale 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.showcase__nav a:is(:hover, :focus-visible),
+.side-nav a:is(:hover, :focus-visible) { transform: translateX(0.95em); }
+.showcase__nav a:is(:hover, :focus-visible)::before,
+.side-nav a:is(:hover, :focus-visible)::before { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .showcase__nav a, .side-nav a, .showcase__nav a::before, .side-nav a::before { transition: none; }
+}
+
+/* ---------- About page: words on the left, photos on the right half ----------
+   The photos scroll inside their own box; Work Experience runs full width below. */
+.about { --nav-h: 5.5rem; }
+.about-top {
+  display: grid;
+  /* Same width and columns as the Experience section below: words over Education, photos over Experience */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 5rem);
+  max-width: var(--max);
+  margin: 0 auto;
+  --photos-h: calc(42svh - var(--nav-h));                  /* each photo's height: raise 42svh to make them taller */
+  padding: 0 var(--gutter) clamp(1rem, 2vw, 1.5rem);
+}
+.about-top__text { padding-top: clamp(1rem, 3vw, 2.5rem); }
+.about-bio { margin-top: clamp(2rem, 4vw, 3rem); max-width: 60ch; }
+/* same as the small headings in the case studies ("The brief", "Insights"...) */
+.about-bio h2 {
+  font-family: var(--heading);
+  font-size: var(--step-0);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+.about-bio p { margin: 0 0 clamp(1.5rem, 2.5vw, 2rem); line-height: 1.55; color: var(--ink-soft); }
+.about-bio cite { font-style: normal; text-decoration: underline; text-underline-offset: 0.2em; }
+.about-photos {
+  width: 65%;                                             /* share of the Experience column: lower it to make the photos narrower */
+  justify-self: end;                                      /* right edge still lines up with Experience */
+  height: var(--photos-h);
+  overflow-y: auto;
+  overscroll-behavior-y: auto;          /* at the last photo, keep scrolling down the page */
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: 2px;
+}
+.about-photos::-webkit-scrollbar { display: none; }
+/* Wide screens: the photo box runs the full height of the words beside it, down to the
+   Experience section. ("contain: size" stops the photos from stretching the row themselves.) */
+@media (min-width: 861px) {
+  .about-photos { height: auto; align-self: stretch; contain: size; }
+}
+.about-photos .strip__tile { height: var(--photos-h); scroll-snap-align: start; }   /* one photo at a time */
+.about-photos:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Photos fill their tile, in full colour (no filter) */
+.strip__tile--photo { background: none; }
+.strip__tile--photo::before,
+.strip__tile--photo::after { display: none; }
+.strip__tile--photo .strip__mockup { object-position: 50% 50%; filter: none; }
+.strip__tile--photo:hover .strip__mockup { scale: 1.03; }
+/* Tablets and phones: words on top, then the photos swipe sideways */
+@media (max-width: 860px) {
+  .about-top { display: block; }
+  .about-photos { height: auto; width: auto; }
+  .about-top__text { padding-bottom: 2rem; }
+  .about-photos {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0 var(--gutter);
+    scroll-padding: 0 var(--gutter);
+  }
+  .about-photos li { flex: 0 0 68%; }
+  .about-photos .strip__tile { height: 45svh; scroll-snap-align: start; }
+}
+
+/* ---------- About and Gallery: page links down the left side, like every other page ----------
+   Same spot on the screen as the home page and case studies. The page moves over to make room. */
+@media (min-width: 1101px) {
+  .about { --side-nav-w: 9rem; }                          /* the nav's column, plus the gap after it */
+  .about .site-nav { display: none; }                     /* the links are on the left instead */
+  .about .site-header.wrap { width: auto; max-width: none; margin: 0 var(--gutter); }
+  .about .site-header > :last-child { grid-column: 3; justify-self: end; }   /* light mode button stays in the corner */
+  .about .side-nav--fixed {
+    position: fixed;
+    z-index: 5;
+    left: var(--gutter);
+    width: calc(var(--side-nav-w) - 1.5rem);
+  }
+  .about main,
+  .about .site-footer { padding-left: var(--side-nav-w); }
+}
+
+/* ---------- Gallery: a YouTube video that plays right in the grid ---------- */
+.gallery__video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: grid;
+  place-items: start;                                     /* the videos line up along the top (and left) */
+  container-type: size;
+}
+/* The whole video shows, never cropped: it's sized to fit its space at its own shape.
+   --w and --h are the video's shape: 9 by 16 (upright like a phone) unless the video's
+   <figure> says otherwise, e.g. style="--w: 3; --h: 4". Landscape: style="--w: 16; --h: 9". */
+.gallery__video { --w: 9; --h: 16; }
+.gallery__video :is(iframe, video) {
+  display: block;
+  object-fit: cover;
+  border: 0;
+  width: min(100cqw, 100cqh * var(--w) / var(--h));
+  height: min(100cqh, 100cqw * var(--h) / var(--w));
+}
+.gallery__video-caption {                                 /* read by screen readers; the video shows its own title */
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Gallery pieces shown whole, never cropped (posters and other tall pieces), lined up along the top like the videos */
+.gallery__item--whole .gallery__open img {
+  object-fit: contain;
+  object-position: 50% 0;
+  border: 0;
+}
+
+/* Link over the bottom corner of a gallery video (e.g. "Visit the documentary website") */
+.gallery__video-link {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  font-size: var(--step--1);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ---------- Gallery: 3D models you can drag to turn ---------- */
+.gallery__model {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);   /* a soft panel, so the model stands out from the page */
+}
+.gallery__model model-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+  cursor: grab;
+}
+.gallery__model model-viewer:active { cursor: grabbing; }
+.gallery__model-caption {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+/* ---------- Gallery: masonry layout, a title under each piece ----------
+   Every piece shows whole at its own shape (--w by --h) and the next one starts the same gap
+   below it. script.js ("Gallery masonry") measures each piece and sets how many 1px rows it spans. */
+.gallery-page .gallery__grid {
+  --gap: 1rem;
+  grid-auto-rows: 1px;
+  row-gap: 0;
+  column-gap: var(--gap);
+  align-items: start;
+}
+.gallery-page .gallery__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: var(--gap);
+  grid-row: auto / span 300;                              /* a rough size until the script measures it */
+}
+.gallery-page .gallery__item > :is(figure.gallery__video, .gallery__open, .gallery__frame) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--w) / var(--h);
+}
+.gallery-page .gallery__video :is(iframe, video) { width: 100%; height: 100%; }
+.gallery-page .gallery__item--whole .gallery__open img { object-fit: cover; }
+.gallery-page .gallery__item > figure.gallery__model { aspect-ratio: 1; height: auto; }   /* 3D models: square panels */
+.gallery__title {
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.gallery-page .gallery__caption { display: none; }      /* the title below replaces the hover caption (the viewer still uses it) */
+
+/* A gallery image with a link over its corner: the frame holds both, so the link sits on the image */
+.gallery__frame { position: relative; }
+.gallery__frame > .gallery__open { width: 100%; height: 100%; }
+
+/* Gallery pieces that are links (videos and posters): the whole piece is the link, and the
+   cursor label says where it goes (script.js "Cursor label" reads data-cursor) */
+.gallery__link { display: block; width: 100%; height: 100%; color: inherit; }
+.gallery__link :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Gallery viewer: no borders around the viewer or above its caption bar */
+.viewer { border: 0; }
+.viewer__bar { border-top: 0; }
+.viewer__media img { border: 0; }
+.viewer [hidden] { display: none; }                      /* the arrows and "1 of 1" are hidden in gallery.html */
+
+/* ---------- Headings in sentence case (only the first letter capitalized) ----------
+   Headings show exactly as written in the HTML; buttons, nav links and small labels keep their capitals. */
+.showcase__title,
+.strip__title,
+.cs-kicker { text-transform: none; }
+.hot__title,
+.cs-column .cs-sub :is(h3.cs-sub__title, h3.decision__title),
+.cs-column .cs-sub h4.takeaway__title,
+.journey__card h5,
+.cs-column--strava .xp h3.xp__title,
+.about-bio h2 {
+  text-transform: none;
+  letter-spacing: 0;                                      /* the extra spacing was only there for capitals */
+}
+
+/* Case studies: the process headings (Define, Develop, Deliver, Feedback, Reflection) in grey */
+.cs-section > h2:is(#problem, #discover, #define, #develop, #deliver, #feedback, #reflection) { color: var(--ink-soft); font-size: var(--step-1); }
+/* A quote set on its own between sub-sections (fitness app, before Insights) */
+.cs-quote--block {
+  font-family: var(--display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  text-wrap: balance;
+  margin-block: 1rem 3rem;
+}
+/* Develop before/after: no panel backgrounds, labels and screens aligned left */
+.ba, .ba__side, .ba__side:has(.ba__label:not(.ba__label--after)) { background: none; }
+.ba { border-radius: 0; gap: clamp(1rem, 3vw, 2.5rem); }
+.ba__side, .ba--row { padding: 0; justify-items: start; }
+.ba__label { align-items: flex-start; text-align: left; }
+.ba__screens { justify-items: start; }
+/* Before/After tags in sentence case; the grey "before" pill a lighter grey */
+.ba__tag { text-transform: none; }
+:root[data-theme="dark"] .ba__label:not(.ba__label--after) .ba__desc { background: #4a4d42; }
+/* Participant cards: soft blue fill */
+.cs-column--strava .people li { background: var(--accent-soft); }
+.cs-column--strava .people p { color: var(--ink); }
+.cs-column--strava .people .people__name { color: var(--accent-ink); }

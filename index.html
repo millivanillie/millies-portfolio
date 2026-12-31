@@ -1,16 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Millie Dayaram — Interaction Designer</title>
+  <link rel="icon" href="images/favicon.png?v=2" sizes="180x180" type="image/png">
+  <link rel="icon" href="images/favicon.svg?v=2" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/favicon.png?v=2">
   <meta name="description" content="Portfolio of Millie Dayaram, an interaction design student and former registered nurse designing calm, clear experiences for people under pressure.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/pon5zqo.css">
   <link rel="stylesheet" href="styles.css">
+  <!-- Dark is the default. If this visitor chose light mode, apply it before the page shows (no flash) -->
+  <script>try { if (localStorage.getItem("md-mode") === "light") document.documentElement.removeAttribute("data-theme"); } catch (e) {}</script>
+  <!-- Opening animation: TURNED OFF. To bring it back, put this line back in:
+  <script>try { if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("intro"); setTimeout(function () { if (!window.introStarted) document.documentElement.classList.remove("intro"); }, 4000); } } catch (e) {}</script>
+  -->
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="grid-lines" aria-hidden="true"></div>
 
@@ -22,24 +29,114 @@
 
   <div class="page">
     <header class="site-header wrap">
-      <a class="site-header__name" href="index.html">Millie Dayaram</a>
-      <nav class="site-nav" aria-label="Main">
+      <a class="site-header__name" href="index.html"><svg class="site-header__logo" viewBox="0 0 160.34 75" fill="currentColor" aria-hidden="true"><path d="M62.43,0H20.08C8.99,0,0,8.99,0,20.08v34.84c0,11.09,8.99,20.08,20.08,20.08h6.02v-37.5h3.5v37.5h23.32v-37.5h3.5v37.5h26.11V20.1c0-11.1-9-20.1-20.1-20.1Z"/><path d="M140.26,0h-54.91v54.92c0,11.09,8.99,20.08,20.08,20.08h34.83c11.09,0,20.08-8.99,20.08-20.08V20.09c0-11.09-8.99-20.09-20.09-20.09ZM112.81,32.6c-2.07,0-3.75-1.68-3.75-3.75s1.68-3.75,3.75-3.75,3.75,1.68,3.75,3.75-1.68,3.75-3.75,3.75Z"/></svg><span>Millie Dayaram</span></a>
+      <nav class="site-nav" aria-label="Main, top of page">
         <ul>
           <li><a href="#work">Work</a></li>
-          <li><a href="#approach">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About</a></li>
           <!-- Put your resume PDF in the main folder and update the link -->
-          <li><a href="resume.pdf">Resume</a></li>
+          <li><a href="millie-dayaram-resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         </ul>
       </nav>
        <a class="site-header__extra" href="https://www.linkedin.com/in/millie-dayaram" target="_blank" rel="noopener">LinkedIn</a>
     </header>
 
     <main id="main">
-      <!-- ============ Intro ============ -->
-      <section class="hero wrap" id="intro" data-section="Intro" aria-labelledby="intro-title">
+      <!-- ============ Showcase: title left · projects in the middle · index right ============
+           The endless loop and the curved sides come from script.js (section 15b).
+           To add a project: copy an <li> in the strip AND an <li> in the index. -->
+      <section class="showcase" id="work" data-section="Work" aria-labelledby="showcase-title">
+        <div class="showcase__side showcase__side--left">
+          <div>
+            <h1 class="showcase__title" id="showcase-title" data-text="Interaction designer">Interaction designer</h1>
+            <p class="showcase__intro">Creating something <strong>usable</strong> that builds <strong>clarity</strong>, <strong>trust</strong> and <strong>enjoyment</strong> based on <strong>real people’s</strong> experiences.</p>
+          </div>
+          <!-- Same links as the top nav. The top ones only appear once you scroll past the projects. -->
+          <nav class="showcase__nav" aria-label="Main">
+            <ul>
+              <li><a href="#work">Work</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="millie-dayaram-resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+            </ul>
+          </nav>
+          <dl class="showcase__facts">
+            <div>
+              <dt>Say hi!</dt>
+              <dd><a href="mailto:milliedayaram@gmail.com">milliedayaram@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>Available</dt>
+              <dd>Summer 2027</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="strip-window">
+        <!-- Each tile: title and short description on the left, artwork on the right.
+             Phones: the 1st image is the main phone, the 2nd and 3rd run off the edges.
+             Use upright phone screenshots; the frame and tilt are added by styles.css. -->
+        <ul class="strip" data-strip>
+          <li>
+            <a class="strip__link" href="chequemate.html" data-cursor="View case study">
+              <span class="strip__tile strip__tile--chequemate">
+                <span class="strip__text">
+                  <span class="strip__title"><b>ChequeMate</b></span>
+                  <span class="strip__desc">Showing people how ready they are for a financial shock, with a plan to bounce back.</span>
+                  <span class="strip__read">6 min read</span>
+                  <span class="strip__award"><span aria-hidden="true">⭐</span> Winner of Best Use of Tiger Data</span>
+                </span>
+                <img class="strip__mockup" src="images/cheque-mate/chequemate_laptop_mockup.png" alt="" width="5152" height="3434">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="strip__link" href="fitness-app.html" data-cursor="View case study">
+              <span class="strip__tile strip__tile--strava">
+                <span class="strip__text">
+                  <span class="strip__title"><b>Rethinking</b> fitness data</span>
+                  <span class="strip__desc">Helping people see and control what a fitness app does with their data.</span>
+                  <span class="strip__read">7 min read</span>
+                </span>
+                <img class="strip__mockup" src="images/strava/strava-project-placeholder.png" alt="">
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="strip__link" href="hiking-app.html" data-cursor="View case study">
+              <span class="strip__tile strip__tile--hiking">
+                <span class="strip__text">
+                  <span class="strip__title"><b>Beyond</b> the trail</span>
+                  <span class="strip__desc">Making a hiking app more accessible, so more people can plan and follow trails.</span>
+                  <span class="strip__read">10 min read</span>
+                </span>
+                <img class="strip__mockup" src="images/hiking-project/hiking-project-placeholder.png" alt="">
+              </span>
+            </a>
+          </li>
+        </ul>
+        </div>
+
+        <div class="showcase__side showcase__side--right">
+          <!-- Project index: HIDDEN for now. To bring it back, delete the word "hidden" below. -->
+          <nav hidden class="showcase__index" aria-label="Projects">
+            <h2>Index</h2>
+            <ul>
+              <li><a href="chequemate.html">ChequeMate</a></li>
+              <li><a href="fitness-app.html">Rethinking Fitness Data</a></li>
+              <li><a href="hiking-app.html">Beyond the Trail</a></li>
+            </ul>
+          </nav>
+          <p class="showcase__year">© <span data-year>2026</span></p>
+        </div>
+      </section>
+
+      <!-- ============ Intro (typewriter): HIDDEN for now ============
+           To bring it back, delete the word "hidden" from the line below. -->
+      <section hidden class="hero wrap" id="intro" data-section="Intro" aria-labelledby="intro-title">
         <h1 class="hero__statement" id="intro-title" data-typewriter>
-          Hey there, I’m Millie <img class="hero__portrait" src="images/millie-pill.jpg" alt="Portrait of Millie smiling" width="577" height="600"> nurse turned interaction designer creating experiences that make complex things feel <a href="#approach"><span class="tw-word">simple</span></a>
+          Hey there, I’m Millie <img class="hero__portrait" src="images/millie-pill.jpg" alt="Portrait of Millie smiling" width="577" height="600"> <span class="nowrap">nurse <span class="hero__arrow">→</span></span> interaction designer creating experiences that make complex things feel <a href="#approach"><span class="tw-word">simple</span></a>
         </h1>
         <div class="hero__meta">
           <a class="pill" href="#work">
@@ -50,17 +147,42 @@
         </div>
       </section>
 
-      <!-- ============ Work ============ -->
-      <section class="section wrap" id="work" data-section="Work" aria-labelledby="work-title">
+      <!-- ============ Old project rows: HIDDEN, replaced by the showcase above ============
+           Kept so the Problem / Needs / Solution text isn't lost. -->
+      <section hidden class="section wrap" id="work-rows" data-section="Work" aria-labelledby="work-title">
         <div class="section-title">
           <h2 id="work-title">Selected work</h2>
           <span>2 case studies</span>
         </div>
 
-        <!-- Project 1 -->
+      <!-- Project: ChequeMate -->
         <article class="project">
           <div class="project__text">
-            <h3 class="project__title"><a href="fitness-app.html">Rethinking Fitness Data</a></h3>
+            <h3 class="project__title"><a href="chequemate.html">ChequeMate</a></h3>
+            <p class="project__when">Nov 2026 · Financial resilience · <span class="todo">Figma</span></p>
+            <div class="project__link-row">
+              <a class="pill" href="chequemate.html">
+                Read case study
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg>
+              </a>
+            </div>
+            <dl class="pnr">
+              <dt>Problem</dt>
+              <dd>An unexpected expense, like a job loss, car repair or rent increase, can throw people's finances off track, and most banking apps only show what has already happened.</dd>
+              <dt>Needs</dt>
+              <dd>A clear picture of how prepared they are for a financial shock, and simple, realistic steps to recover from one.</dd>
+              <dt>Solution</dt>
+              <dd><span class="todo">A financial resilience engine, built on banking data from 4,500 accounts, that tests a customer's finances against a shock and turns the result into a step-by-step plan, with challenges and badges to keep them motivated.</span></dd>
+            </dl>
+          </div>
+          <div class="project__media">
+            <img class="project__img" src="images/cheque-mate/chequemate_laptop_mockup.png" alt="Two laptops showing the ChequeMate web app: a customer's savings runway in dark mode, and the paycheque findings page in light mode.">
+          </div>
+        
+        </article><!-- Strava -->
+        <article class="project">
+          <div class="project__text">
+            <h3 class="project__title"><a href="fitness-app.html">Rethinking fitness data</a></h3>
             <p class="project__when">Mar–Apr 2026 · Privacy and data transparency · Figma</p>
             <div class="project__link-row">
               <a class="pill" href="fitness-app.html">
@@ -82,10 +204,10 @@
           </div>
         </article>
 
-        <!-- Project 2 -->
+        <!-- Hiking Project -->
         <article class="project project--flip">
           <div class="project__text">
-            <h3 class="project__title"><a href="hiking-app.html">Beyond the Trail</a></h3>
+            <h3 class="project__title"><a href="hiking-app.html">Beyond the trail</a></h3>
             <p class="project__when">Sep–Dec 2025 · Inclusive Design · Figma · Protopie</p>
             <div class="project__link-row">
               <a class="pill" href="hiking-app.html">
@@ -108,8 +230,9 @@
         </article>
       </section>
 
-      <!-- ============ Approach / About ============ -->
-      <section class="section wrap" id="approach" data-section="About" aria-labelledby="approach-title">
+      <!-- ============ How I design: HIDDEN for now ============
+           To bring it back, delete the word "hidden" from the line below. -->
+      <section hidden class="section wrap" id="approach" data-section="About" aria-labelledby="approach-title">
         <div class="section-title">
           <h2 id="approach-title">How I design</h2>
           <span>Nursing → Interaction Design</span>
@@ -188,14 +311,25 @@
         </div>
       </section> -->
 
-      <!-- ============ Beyond design ============ -->
-      <section class="section wrap band band--lime" id="life" data-section="Life" aria-labelledby="life-title">
+      <!-- ============ The story so far (includes the photo gallery): HIDDEN for now ============
+           To bring it back, delete the word "hidden" from the line below.
+           (The Gallery link in the nav now goes to gallery.html.) -->
+      <section hidden class="section wrap band band--lime" id="life" data-section="Life" aria-labelledby="life-title">
         <div class="section-title">
           <h2 id="life-title">The story so far</h2>
           <span>The stuff that keeps me going</span>
         </div>
 
-        <p class="life__intro">When I’m not in school or at work, I’m probably outside, playing music, or making something with my hands. There’s nothing more satisfying than wearing or using something I made myself.</p>
+        <div class="life__top">
+          <div class="life__listening">
+            <p class="life__label">What's on repeat</p>
+            <iframe class="life__player"
+                    src="https://open.spotify.com/embed/playlist/0u87bnviADv1MMYPwZg2Tr?utm_source=generator"
+                    loading="lazy" title="Millie's Spotify playlist"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          </div>
+          <p class="life__intro">When I’m not in school or at work, I’m probably outside, playing music, or making something with my hands. There’s nothing more satisfying than wearing or using something I made myself.</p>
+        </div>
 
         <!-- Photo gallery
              To add a photo: replace the <div class="ph">…</div> inside an item with
@@ -203,7 +337,7 @@
              data-tag   = which filter it belongs to: food, fun or travel
              data-size  = optional: "tall" (portrait photos) or "wide" (landscape photos)
              Copy a whole <li> … </li> to add more photos. -->
-        <div class="gallery">
+        <div class="gallery" id="gallery">
           <div class="gallery__filters" role="group" aria-label="Filter photos">
           <button type="button" class="chip" data-filter="all" aria-pressed="true">Everything</button>
           <button type="button" class="chip" data-filter="food" aria-pressed="false">Food</button>
@@ -363,77 +497,8 @@
         </dl>
       </section>
 
-      <!-- ============ Background ============ -->
-      <section class="section wrap" id="background" data-section="Background" aria-labelledby="background-title">
-        <div class="section-title">
-          <h2 id="background-title">Background</h2>
-          <span>Niagara Region, Ontario</span>
-        </div>
-        <div class="background">
-          <div>
-            <h3>Education</h3>
-            <ul class="entries">
-              <li>
-                <span class="what">Honours Bachelor of Interaction Design</span>
-                <span class="where">Sheridan College | GPA 3.6/4.0</span>
-                <span class="when">Expected 2028</span>
-              </li>
-              <li>
-                <span class="what">Honours Bachelor of Nursing</span>
-                <span class="where">Brock University</span>
-                <span class="when">2017</span>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3>Experience</h3>
-            <ul class="entries">
-              <li>
-                <span class="what">Registered Nurse</span>
-                <span class="where">Niagara Health, Niagara Region</span>
-                <span class="when"><span class="todo">2024-Present</span></span>
-              </li>
-                <li>
-                <span class="what">Registered Nurse</span>
-                <span class="where">Meridia Medical, Toronto</span>
-                <span class="when"><span class="todo">2023-2024</span></span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ Contact ============ -->
-      <section class="section wrap band band--night" id="contact" data-section="Contact" aria-labelledby="contact-title">
-        <h2 class="contact__big" id="contact-title">Let’s talk.</h2>
-        <div class="contact__grid">
-          <div>
-            <h3>About</h3>
-            <p>Millie Dayaram<br>Interaction Designer</p>
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <ul>
-              <!-- Add the email you want employers to use -->
-              <li><a href="mailto:milliedayaram@gmail.com">milliedayaram@gmail.com</a></li>
-            </ul>
-          </div>
-          <div>
-            <h3>Elsewhere</h3>
-            <ul>
-              <li><a href="https://www.linkedin.com/in/millie-dayaram">LinkedIn</a></li>
-              <li><a href="https://github.com/millivanillie">GitHub</a></li>
-              <li><a href="resume.pdf">Resume (PDF)</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </main>
 
-    <footer class="site-footer wrap band band--night">
-      <p>© <span data-year>2026</span> Millie Dayaram</p>
-      <!-- <p>Designed and coded by me in VS Code</p> -->
-    </footer>
   </div>
 
   <script src="script.js"></script>

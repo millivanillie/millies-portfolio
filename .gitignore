@@ -1,1 +1,6 @@
 .DS_Store
+# Source files too large for GitHub or not used by the site
+*.mov
+*.HEIC
+images/gallery/OneDrive_*/
+/ cheque-mate-walkthrough.mp4
