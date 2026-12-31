@@ -980,7 +980,7 @@ document.querySelectorAll(".accordion details").forEach((item) => {
 //      The photos are copied once before and once after the real ones. When you
 //      scroll into a copy, the box quietly jumps back by exactly one set of
 //      photos, which looks identical, so there's never a first or last photo.
-//      Computers scroll up and down; phones swipe sideways.
+//      Computers scroll up and down; tablets and phones swipe sideways.
 (function aboutPhotosLoop() {
   const box = document.querySelector(".about-photos");
   if (!box) return;
@@ -995,7 +995,7 @@ document.querySelectorAll(".accordion details").forEach((item) => {
   originals.forEach((li) => box.append(copy(li)));
   [...originals].reverse().forEach((li) => box.prepend(copy(li)));
 
-  const sideways = () => window.matchMedia("(max-width: 860px)").matches;
+  const sideways = () => window.matchMedia("(max-width: 1100px)").matches;
   const where = (el) => (sideways() ? el.offsetLeft : el.offsetTop);
   const round = () => where(box.children[count * 2]) - where(box.children[count]);   // one full set
   const pos = () => (sideways() ? box.scrollLeft : box.scrollTop);

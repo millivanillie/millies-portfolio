@@ -4393,7 +4393,7 @@ body { font-size: 1rem; }
 .about-photos::-webkit-scrollbar { display: none; }
 /* Wide screens: the photo box runs the full height of the words beside it, down to the
    Experience section. ("contain: size" stops the photos from stretching the row themselves.) */
-@media (min-width: 861px) {
+@media (min-width: 1101px) {
   .about-photos { height: auto; align-self: stretch; contain: size; }
 }
 .about-photos .strip__tile { height: var(--photos-h); scroll-snap-align: start; }   /* one photo at a time */
@@ -4405,9 +4405,9 @@ body { font-size: 1rem; }
 .strip__tile--photo .strip__mockup { object-position: 50% 50%; filter: none; }
 .strip__tile--photo:hover .strip__mockup { scale: 1.03; }
 /* Tablets and phones: words on top, then the photos swipe sideways */
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .about-top { display: block; }
-  .about-photos { height: auto; width: auto; }
+  .about-photos { height: auto; width: auto; justify-self: auto; contain: none; }   /* full width, not squeezed to the right */
   .about-top__text { padding-bottom: 2rem; }
   .about-photos {
     display: flex;
@@ -4421,6 +4421,9 @@ body { font-size: 1rem; }
   }
   .about-photos li { flex: 0 0 68%; }
   .about-photos .strip__tile { height: 45svh; scroll-snap-align: start; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .about-photos li { flex-basis: 40%; }       /* tablets: a little over two photos in view */
 }
 
 /* ---------- About and Gallery: page links down the left side, like every other page ----------
