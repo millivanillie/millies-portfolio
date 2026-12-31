@@ -4775,3 +4775,4 @@ body { font-size: 1rem; }
     -webkit-backdrop-filter: none;
   }
 }
+.wordmark__glyph:first-child + .wordmark__rest { margin-left: 0.01em; }   /* the i sits snug against the M */
