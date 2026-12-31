@@ -1243,7 +1243,9 @@ if (heroTile) {
       const r = el.getBoundingClientRect();
       return (r.top + r.bottom) / 2 < edge;
     });
-    items.forEach((el, i) => el.classList.toggle("is-on-tile", over[i]));
+    // tablets and phones: the top bar has its own solid background, so it keeps its usual colours
+    const barIsSolid = matchMedia("(max-width: 1100px)").matches;
+    items.forEach((el, i) => el.classList.toggle("is-on-tile", over[i] && !(barIsSolid && el.matches(".site-header"))));
     picture.style.visibility = edge < 0 ? "hidden" : "";        // fully covered: nothing to draw
   };
   const queue = () => {
