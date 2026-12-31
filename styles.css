@@ -4615,3 +4615,76 @@ body { font-size: 1rem; }
   .showcase__side--right .showcase__facts { align-items: flex-start; flex-direction: row; gap: 1rem 3.5rem; }
   .showcase__side--right .showcase__year { display: none; }
 }
+
+/* ---------- Tablets and phones: page links behind a menu button, top right ---------- */
+.menu-toggle { display: none; }
+@media (max-width: 1100px) {
+  .showcase__nav { display: none; }                  /* home: the links live in the menu instead */
+  .site-header.wrap { grid-template-columns: 1fr auto; }
+  .site-header__end { grid-column: 2; grid-row: 1; }
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink-soft);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .menu-toggle:hover { color: var(--ink); background: var(--grid); }
+  .menu-toggle:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  .menu-toggle svg { width: 1.15rem; height: 1.15rem; overflow: visible; }
+  .menu-toggle path { transition: transform 0.25s ease; transform-origin: 12px 12px; }
+  .is-menu-open .menu-toggle { color: var(--ink); }
+  .is-menu-open .menu-toggle__top { transform: translateY(4px) rotate(45deg); }
+  .is-menu-open .menu-toggle__bottom { transform: translateY(-4px) rotate(-45deg); }
+
+  /* the menu: a card that drops down from the top right */
+  .site-header .site-nav,
+  .home .site-header .site-nav,
+  .cs-column .site-header .site-nav,
+  .about .site-header .site-nav {
+    display: block;
+    position: absolute;
+    top: calc(100% - 0.4rem);
+    right: 0;
+    left: auto;
+    min-width: 12rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--grid);
+    border-radius: 18px;
+    background: var(--paper);
+    box-shadow: 0 16px 32px -18px rgba(0, 0, 0, 0.5);
+    pointer-events: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.4rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  .site-header.is-menu-open .site-nav,
+  .site-header.is-menu-open.is-nav-tucked .site-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .site-header.is-menu-open.is-nav-tucked .site-nav a { pointer-events: auto; }
+  .site-header .site-nav ul { display: grid; gap: 0.2rem; justify-content: stretch; }
+  .site-header .site-nav a,
+  .site-header.is-stuck .site-nav a {
+    display: block;
+    padding: 0.55rem 0.25rem;
+    border: 0;
+    background: none;
+    font-size: var(--step-0);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  /* links stay readable in the menu, even while the bar sits over a coloured picture */
+  .site-header .site-nav a:not(:hover, :focus-visible, [aria-current="page"]),
+  .cs-column .site-header.is-on-tile .site-nav a:not(:hover, :focus-visible, [aria-current="page"]) { color: var(--ink); }
+  .cs-column .site-header.is-on-tile .site-nav a:is(:hover, :focus-visible, [aria-current="page"]) { color: var(--nav-blue); }
+}

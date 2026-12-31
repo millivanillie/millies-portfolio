@@ -1190,6 +1190,31 @@ document.querySelectorAll(".accordion details").forEach((item) => {
   if (extra) end.append(extra);
   end.append(wrap);
   header.append(end);
+
+  // Tablets and phones: the page links fold into a menu button beside this one
+  const nav = header.querySelector(".site-nav");
+  if (!nav) return;
+  nav.id = nav.id || "site-menu";
+  const menu = document.createElement("button");
+  menu.type = "button";
+  menu.className = "menu-toggle";
+  menu.setAttribute("aria-label", "Menu");
+  menu.setAttribute("aria-controls", nav.id);
+  menu.setAttribute("aria-expanded", "false");
+  menu.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path class="menu-toggle__top" d="M4 8h16"/><path class="menu-toggle__bottom" d="M4 16h16"/></svg>';
+  wrap.before(menu);
+  const setOpen = (open) => {
+    header.classList.toggle("is-menu-open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close menu" : "Menu");
+  };
+  menu.addEventListener("click", () => setOpen(!header.classList.contains("is-menu-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", (e) => { if (!header.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header.classList.contains("is-menu-open")) { setOpen(false); menu.focus(); }
+  });
+  window.matchMedia("(min-width: 1101px)").addEventListener("change", (e) => { if (e.matches) setOpen(false); });
 })();
 
 // 19. Home page nav: the links live in the showcase's left column. Once that
